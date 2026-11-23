@@ -48,6 +48,8 @@
             --user-btn-bg: #1565C0;
             --user-btn-active: #0D47A1;
             --user-accent-shadow: rgba(21, 101, 192, 0.25);
+            --user-thumb-bg: linear-gradient(135deg, rgba(37, 137, 246, 0.96) 0%, rgba(21, 101, 192, 0.98) 55%, rgba(13, 71, 161, 1) 100%);
+            --user-thumb-shadow: rgba(21, 101, 192, 0.35);
         }
 
         body.theme-maxim {
@@ -58,6 +60,8 @@
             --user-btn-bg: #1565C0;
             --user-btn-active: #0D47A1;
             --user-accent-shadow: rgba(21, 101, 192, 0.25);
+            --user-thumb-bg: linear-gradient(135deg, rgba(37, 137, 246, 0.96) 0%, rgba(21, 101, 192, 0.98) 55%, rgba(13, 71, 161, 1) 100%);
+            --user-thumb-shadow: rgba(21, 101, 192, 0.35);
         }
 
         body.theme-yasya {
@@ -68,6 +72,8 @@
             --user-btn-bg: #D81B60;
             --user-btn-active: #AD1457;
             --user-accent-shadow: rgba(216, 27, 96, 0.25);
+            --user-thumb-bg: linear-gradient(135deg, rgba(244, 114, 182, 0.96) 0%, rgba(216, 27, 96, 0.98) 55%, rgba(173, 20, 87, 1) 100%);
+            --user-thumb-shadow: rgba(216, 27, 96, 0.35);
         }
 
         * {
@@ -219,7 +225,7 @@
             color: var(--text-blue);
         }
 
-        /* ТУМБЛЕР МАКСИМ / ЯСЯ */
+        /* ТУМБЛЕР МАКСИМ / ЯСЯ (LIQUID GLASS / GLISSE STYLE) */
         .user-toggle-container {
             display: flex;
             justify-content: center;
@@ -230,9 +236,11 @@
         .user-toggle-track {
             position: relative;
             display: flex;
-            background: #E8E8ED;
-            padding: 3px;
-            border-radius: 14px;
+            background: rgba(235, 237, 243, 0.72);
+            backdrop-filter: blur(24px) saturate(190%);
+            -webkit-backdrop-filter: blur(24px) saturate(190%);
+            padding: 3.5px;
+            border-radius: 16px;
             width: 100%;
             max-width: 100%;
             box-sizing: border-box;
@@ -241,23 +249,61 @@
             -webkit-user-select: none;
             cursor: pointer;
             overflow: hidden;
-            border: 1px solid rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 
+                inset 0 1.5px 3px rgba(0, 0, 0, 0.05),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.85),
+                0 4px 14px rgba(0, 0, 0, 0.03);
         }
 
-        /* ПЛАВАЮЩИЙ ОСТРОВОК ПОЛЬЗОВАТЕЛЯ (iOS 18 SPRING THUMB) */
+        /* ПЛАВАЮЩИЙ ЖИДКИЙ СТЕКЛЯННЫЙ ОСТРОВОК (LIQUID GLASS CAPSULE) */
         .user-toggle-thumb {
             position: absolute;
-            top: 3px;
-            bottom: 3px;
-            left: 3px;
-            width: calc((100% - 6px) / 2);
-            border-radius: 11px;
-            background: var(--user-btn-bg);
-            box-shadow: 0 4px 14px var(--user-accent-shadow), 0 1px 3px rgba(0, 0, 0, 0.12);
-            transition: transform 0.34s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.28s ease, box-shadow 0.28s ease;
+            top: 3.5px;
+            bottom: 3.5px;
+            left: 3.5px;
+            width: calc((100% - 7px) / 2);
+            border-radius: 12.5px;
+            background: var(--user-thumb-bg);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            box-shadow: 
+                inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.75),
+                inset 0 -1.5px 1.5px 0 rgba(0, 0, 0, 0.22),
+                0 6px 18px var(--user-thumb-shadow),
+                0 2px 5px rgba(0, 0, 0, 0.08);
+            transition: transform 0.36s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.28s ease, box-shadow 0.28s ease;
             transform: translateX(0);
             pointer-events: none;
             z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Верхний отблеск выпуклой стеклянной линзы (Specular Curvature Sheen) */
+        .user-toggle-thumb::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 52%;
+            border-radius: 12.5px 12.5px 18px 18px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 65%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+        }
+
+        /* Нижний мягкий фокус преломления света (Caustic Lens Reflection) */
+        .user-toggle-thumb::after {
+            content: '';
+            position: absolute;
+            bottom: 1.5px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 75%);
+            pointer-events: none;
+            filter: blur(0.5px);
         }
 
         .user-toggle-track.is-yasya .user-toggle-thumb {
@@ -276,10 +322,10 @@
             padding: 9px 16px;
             border: none;
             background: transparent !important;
-            border-radius: 11px;
+            border-radius: 12.5px;
             font-size: 14px;
             font-weight: 600;
-            color: #71717A;
+            color: #64748B;
             cursor: pointer;
             transition: color 0.22s ease, transform 0.12s ease;
             font-family: inherit;
@@ -296,6 +342,7 @@
         .user-toggle-item.active {
             color: #FFFFFF !important;
             font-weight: 700;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 0 12px rgba(255, 255, 255, 0.22);
             background: transparent !important;
             box-shadow: none !important;
         }
@@ -308,11 +355,12 @@
             font-size: 16px;
             line-height: 1;
             display: inline-block;
-            transition: transform 0.25s cubic-bezier(0.34, 1.45, 0.64, 1);
+            transition: transform 0.28s cubic-bezier(0.34, 1.45, 0.64, 1), filter 0.28s ease;
         }
 
         .user-toggle-item.active .user-toggle-avatar {
-            transform: scale(1.12);
+            transform: scale(1.15) translateY(-0.5px);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
         }
 
         /* АНАЛИТИКА: ТУМБЛЕР 3 РЕЖИМА */
