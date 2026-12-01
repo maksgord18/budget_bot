@@ -2854,6 +2854,648 @@
             color: #737785;
             font-weight: 500;
         }
+
+        /* ================= ВКЛАДКА ДОХОДЫ (STITCH LIQUID GLASS) ================= */
+        .inc-brand-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            background: #D8F5DF;
+            color: #006D30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .inc-savings-banner {
+            border-radius: 24px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            transition: transform 0.12s ease, opacity 0.15s ease;
+        }
+
+        .inc-savings-banner:active {
+            transform: scale(0.98);
+        }
+
+        .inc-savings-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .inc-savings-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 9999px;
+            background: #EEF0FF;
+            color: #0047AF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .inc-savings-title {
+            display: block;
+            font-size: 15px;
+            line-height: 20px;
+            font-weight: 600;
+            color: #191B23;
+        }
+
+        .inc-savings-sub {
+            display: block;
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 500;
+            color: #006D30;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .inc-savings-right {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .inc-savings-amount {
+            font-size: 17px;
+            line-height: 22px;
+            font-weight: 700;
+            color: #191B23;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .inc-total-hero-card {
+            position: relative;
+            border-radius: 24px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 4px;
+        }
+
+        .inc-total-hero-val {
+            margin: 0;
+            font-size: 22px;
+            line-height: 28px;
+            font-weight: 700;
+            color: #006D30;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .inc-glass-row {
+            border-radius: 20px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .inc-icon-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: #EEF0FF;
+            color: #0047AF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .inc-source-name {
+            display: block;
+            font-size: 14px;
+            line-height: 19px;
+            font-weight: 600;
+            color: #191B23;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .inc-owner-pill {
+            display: inline-block;
+            margin-top: 2px;
+            padding: 1px 7px;
+            border-radius: 9999px;
+            font-size: 10.5px;
+            line-height: 15px;
+            font-weight: 600;
+            letter-spacing: 0.25px;
+            text-transform: uppercase;
+        }
+
+        .inc-owner-pill.maxim {
+            background: #EEF0FF;
+            color: #0047AF;
+        }
+
+        .inc-owner-pill.yasya {
+            background: #E0F5F2;
+            color: #07736B;
+        }
+
+        .inc-owner-pill.all {
+            background: #E8ECF4;
+            color: #424654;
+        }
+
+        .inc-amount-box {
+            border-radius: 12px;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .inc-amount-box:focus-within {
+            background: #FFFFFF;
+            border-color: #0047AF;
+            box-shadow: 0 0 0 2px rgba(0, 71, 175, 0.14);
+        }
+
+        .inc-amount-input {
+            width: 82px;
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 2px 0;
+            text-align: right;
+            font-size: 15px;
+            font-weight: 600;
+            color: #191B23;
+            font-variant-numeric: tabular-nums;
+            font-family: inherit;
+        }
+
+        .inc-amount-rub {
+            font-size: 13px;
+            font-weight: 600;
+            color: #424654;
+            pointer-events: none;
+        }
+
+        /* ================= КОПИЛКА (ВКЛАДЫ И СЧЕТА) ================= */
+        .sav-header-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 11px;
+            border-radius: 9999px;
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 600;
+            font-family: inherit;
+            color: #0047AF;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.12s ease;
+        }
+
+        .sav-header-pill-btn:active {
+            transform: scale(0.95);
+            background: #EEF0FF;
+        }
+
+        .sav-hero-card {
+            border-radius: 24px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .sav-hero-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .sav-hero-total {
+            margin: 2px 0 0 0;
+            font-size: 24px;
+            line-height: 30px;
+            letter-spacing: -0.3px;
+            font-weight: 700;
+            color: #191B23;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sav-rate-pill {
+            padding: 4px 10px;
+            border-radius: 9999px;
+            background: #D8F5DF;
+            color: #006D30;
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .sav-proj-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .sav-proj-box {
+            border-radius: 18px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .sav-proj-val-green {
+            font-size: 16px;
+            line-height: 22px;
+            font-weight: 700;
+            color: #006D30;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sav-proj-val-blue {
+            font-size: 16px;
+            line-height: 22px;
+            font-weight: 700;
+            color: #0047AF;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sav-hero-actions {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 8px;
+        }
+
+        .sav-secondary-btn {
+            border-radius: 9999px;
+            padding: 11px 12px;
+            font-size: 13px;
+            line-height: 18px;
+            font-weight: 600;
+            font-family: inherit;
+            color: #0047AF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: transform 0.12s ease, background-color 0.15s ease;
+        }
+
+        .sav-secondary-btn:active {
+            transform: scale(0.96);
+            background: #EEF0FF;
+        }
+
+        .sav-account-card {
+            border-radius: 22px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sav-account-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .sav-account-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .sav-account-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 9999px;
+            background: #EEF0FF;
+            color: #0047AF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sav-account-name {
+            margin: 0;
+            font-size: 15px;
+            line-height: 20px;
+            font-weight: 600;
+            color: #191B23;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sav-account-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 500;
+            color: #424654;
+        }
+
+        .sav-account-rate {
+            color: #006D30;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sav-card-btns {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .sav-topup-pill {
+            padding: 5px 10px;
+            border-radius: 9999px;
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 600;
+            font-family: inherit;
+            color: #0047AF;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.12s ease;
+        }
+
+        .sav-topup-pill:active {
+            transform: scale(0.94);
+            background: #EEF0FF;
+        }
+
+        .sav-edit-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #424654;
+            cursor: pointer;
+            padding: 0;
+            transition: color 0.15s ease, transform 0.12s ease;
+        }
+
+        .sav-edit-btn:active {
+            transform: scale(0.92);
+            color: #0047AF;
+        }
+
+        .sav-account-bottom {
+            padding-top: 8px;
+            border-top: 1px solid #DCE0EC;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sav-account-balance {
+            font-size: 18px;
+            line-height: 24px;
+            font-weight: 700;
+            color: #191B23;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sav-account-yield {
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 600;
+            color: #006D30;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+
+        /* ================= МОДАЛЬНЫЕ ОКНА LIQUID GLASS ================= */
+        .glass-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 16px;
+            padding-bottom: max(18px, env(safe-area-inset-bottom, 18px));
+            background: rgba(25, 27, 35, 0.34);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            animation: fadeIn 0.18s ease-out;
+        }
+
+        .glass-modal-backdrop.open {
+            display: flex;
+        }
+
+        .glass-modal-sheet {
+            width: 100%;
+            max-width: 448px;
+            border-radius: 24px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 88vh;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+
+        .glass-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .glass-modal-title {
+            margin: 0;
+            font-size: 17px;
+            line-height: 22px;
+            font-weight: 700;
+            color: #191B23;
+        }
+
+        .glass-modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #424654;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .glass-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .glass-input,
+        .glass-select {
+            width: 100%;
+            height: 44px;
+            border-radius: 14px;
+            padding: 0 12px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: inherit;
+            color: #191B23;
+            outline: none;
+            box-sizing: border-box;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .glass-input:focus,
+        .glass-select:focus {
+            background: #FFFFFF;
+            border-color: #0047AF;
+            box-shadow: 0 0 0 2px rgba(0, 71, 175, 0.15);
+        }
+
+        .glass-chips-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .glass-chip {
+            padding: 6px 10px;
+            border-radius: 9999px;
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 600;
+            font-family: inherit;
+            color: #0047AF;
+            cursor: pointer;
+            transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+        }
+
+        .glass-chip.active {
+            background: #0047AF;
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .glass-chip:active {
+            transform: scale(0.95);
+        }
+
+        .glass-switch-row {
+            border-radius: 14px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .glass-switch-pill {
+            width: 44px;
+            height: 26px;
+            border-radius: 9999px;
+            background: #D5DBE8;
+            position: relative;
+            transition: background-color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .glass-switch-pill::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background: #FFFFFF;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+            transition: transform 0.22s cubic-bezier(0.34, 1.45, 0.64, 1);
+        }
+
+        .glass-switch-pill.on {
+            background: #006D30;
+        }
+
+        .glass-switch-pill.on::after {
+            transform: translateX(18px);
+        }
+
+        .glass-calc-result {
+            border-radius: 18px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .glass-calc-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #424654;
+        }
+
+        .glass-calc-row strong {
+            font-size: 14px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .glass-danger-btn {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 9999px;
+            background: #FFE8E6;
+            color: #BF0715;
+            border: 1px solid rgba(191, 7, 21, 0.16);
+            font-size: 13px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+        }
     </style>
 </head>
 
@@ -3003,27 +3645,172 @@
             </article>
         </div>
 
-        <!-- ДОХОДЫ -->
+        <!-- ДОХОДЫ (STITCH LIQUID GLASS) -->
         <div id="page-income-months" class="page">
-            <h2>Доходы: 2026</h2>
+            <header class="liquid-glass menu-glass-header">
+                <div class="menu-header-brand">
+                    <button type="button" onclick="showPage('page-income-form')" aria-label="Назад" class="liquid-glass-subtle exp-step-btn" style="width:32px; height:32px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                    </button>
+                    <h1 class="menu-brand-title">Доходы: 2026</h1>
+                </div>
+                <div class="menu-header-actions">
+                    <span class="liquid-glass-subtle menu-month-pill">Выбор месяца</span>
+                </div>
+            </header>
             <div class="grid" id="income-grid"></div>
         </div>
 
         <div id="page-income-form" class="page">
-            <div class="header-controls">
-                <button id="incBtnPrev" onclick="changeIncomeMonth(-1)">‹</button>
-                <div class="header-title-box" onclick="showPage('page-income-months')">
-                    <span class="header-title" id="incomeTitle">Доходы</span>
-                    <span class="header-subtitle">Нажмите для выбора месяца ▾</span>
+            <!-- Floating Glass Header -->
+            <header class="liquid-glass menu-glass-header">
+                <div class="menu-header-brand">
+                    <div class="inc-brand-badge" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 14V6c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-9-1c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm13-6v11c0 1.1-.9 2-2 2H4v-2h17V7h2z"/>
+                        </svg>
+                    </div>
+                    <h1 class="menu-brand-title">Доходы</h1>
                 </div>
-                <button id="incBtnNext" onclick="changeIncomeMonth(1)">›</button>
+                <div class="menu-header-actions">
+                    <button type="button" onclick="showPage('page-income-months')" class="liquid-glass-subtle stat-month-pill">
+                        <span id="incomeTitle">Декабрь 2026</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                    </button>
+                    <button type="button" onclick="logoutAuth()" aria-label="Выйти или сменить пароль" title="Выйти / Сменить пароль" class="liquid-glass-subtle menu-lock-btn">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 3-Way Scope Switcher -->
+            <div class="stat-toggle-container">
+                <div class="stat-toggle-track inc-toggle-track" role="tablist" aria-label="Участники доходов">
+                    <div class="stat-toggle-thumb"></div>
+                    <button type="button" id="incToggleAll" class="stat-toggle-item active" onclick="switchIncomeScope('all')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                        <span>Вместе</span>
+                    </button>
+                    <button type="button" id="incToggleMaxim" class="stat-toggle-item" onclick="switchIncomeScope('maxim')">
+                        <span>Максим</span>
+                    </button>
+                    <button type="button" id="incToggleYasya" class="stat-toggle-item" onclick="switchIncomeScope('yasya')">
+                        <span>Яся</span>
+                    </button>
+                </div>
             </div>
+
+            <!-- Savings Pill Card (Накопления) -->
+            <div id="incomeSavingsCard" class="liquid-glass inc-savings-banner" onclick="openSavingsPage()" role="button" tabindex="0">
+                <div class="inc-savings-left">
+                    <div class="inc-savings-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 8c-1.1 0-2 .9-2 2 0 .35.1.68.26.96l-1.45 1.45C14.87 11.53 13.5 11 12 11c-2.39 0-4.44 1.38-5.41 3.39L5 14v3h1.52c.53 1.19 1.72 2 3.1 2h4.76c1.58 0 2.91-1.08 3.29-2.54l1.15-1.15c.37.12.77.19 1.18.19 1.66 0 3-1.34 3-3V8h-4zm-6.5-5C10.57 3 9 4.57 9 6.5S10.57 10 12.5 10 16 8.43 16 6.5 14.43 3 12.5 3zm-1 5h-.5v-.5h.5V8zm2-2.5H11v-1h2.5v1z"/>
+                        </svg>
+                    </div>
+                    <div style="min-width:0;">
+                        <span class="inc-savings-title">Накопления</span>
+                        <span id="incSavingsInterest" class="inc-savings-sub">+0 ₽/мес по вкладам</span>
+                    </div>
+                </div>
+                <div class="inc-savings-right">
+                    <span id="incSavingsAmount" class="inc-savings-amount">0 ₽</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#424654" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                </div>
+            </div>
+
+            <!-- Centered Total Income Summary Card -->
+            <article class="liquid-glass inc-total-hero-card">
+                <div id="incomeSaveStatus" class="save-status-indicator" title="Статус сохранения доходов"></div>
+                <span class="menu-label-md" style="font-weight:500;">Итого доходов</span>
+                <p id="incomeTotal" class="inc-total-hero-val">0 ₽</p>
+            </article>
+
+            <!-- Income Sources List -->
             <div id="incomeContainer" style="display:flex; flex-direction:column; gap:10px;">Загрузка...</div>
-            <div class="daily-total-card">
-                <span class="daily-total-label">Итого доходов</span>
-                <span class="daily-total-val green"><span id="incomeTotal">0</span> ₽</span>
+
+            <button class="save-btn liquid-cta" style="border-radius:9999px; box-shadow: 0 10px 24px -8px rgba(0, 71, 175, 0.45);" onclick="saveIncome()">💾 Сохранить доходы</button>
+        </div>
+
+        <!-- КОПИЛКА (ВКЛАДЫ И НАКОПИТЕЛЬНЫЕ СЧЕТА) -->
+        <div id="page-savings" class="page">
+            <header class="liquid-glass menu-glass-header">
+                <div class="menu-header-brand">
+                    <button type="button" onclick="showPage('page-income-form')" aria-label="Назад к доходам" class="liquid-glass-subtle exp-step-btn" style="width:32px; height:32px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                    </button>
+                    <h1 class="menu-brand-title">Копилка</h1>
+                </div>
+                <div class="menu-header-actions">
+                    <button type="button" onclick="openCalcModal()" class="liquid-glass-subtle sav-header-pill-btn" title="Калькулятор вклада">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-2h2v2zm0-4H7v-2h2v2zm0-4H7V7h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2zm4 8h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        <span>Расчёт</span>
+                    </button>
+                    <button type="button" onclick="openAccountModal(null)" class="liquid-glass-subtle sav-header-pill-btn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                        <span>Счёт</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 3-Way Scope Switcher -->
+            <div class="stat-toggle-container">
+                <div class="stat-toggle-track sav-toggle-track" role="tablist" aria-label="Чьи счета показать">
+                    <div class="stat-toggle-thumb"></div>
+                    <button type="button" id="savToggleAll" class="stat-toggle-item active" onclick="switchSavingsScope('all')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                        <span>Вместе</span>
+                    </button>
+                    <button type="button" id="savToggleMaxim" class="stat-toggle-item" onclick="switchSavingsScope('maxim')">
+                        <span>Максим</span>
+                    </button>
+                    <button type="button" id="savToggleYasya" class="stat-toggle-item" onclick="switchSavingsScope('yasya')">
+                        <span>Яся</span>
+                    </button>
+                </div>
             </div>
-            <button class="save-btn" onclick="saveIncome()">💾 Сохранить доходы</button>
+
+            <!-- Hero Savings Summary Card -->
+            <article class="liquid-glass sav-hero-card">
+                <div class="sav-hero-top">
+                    <div>
+                        <span class="menu-label-md" style="font-weight:500;">Отложено на счетах</span>
+                        <p id="savTotalSaved" class="sav-hero-total">0 ₽</p>
+                    </div>
+                    <span id="savAvgRate" class="sav-rate-pill">~0% годовых</span>
+                </div>
+
+                <div class="sav-proj-grid">
+                    <div class="liquid-glass-subtle sav-proj-box">
+                        <span class="menu-label-md" style="font-weight:500;">Капает в месяц</span>
+                        <span id="savMonthlyInterest" class="sav-proj-val-green">+0 ₽</span>
+                    </div>
+                    <div class="liquid-glass-subtle sav-proj-box">
+                        <span class="menu-label-md" style="font-weight:500;">Прогноз за год</span>
+                        <span id="savYearlyInterest" class="sav-proj-val-blue">+0 ₽</span>
+                    </div>
+                </div>
+
+                <div class="sav-hero-actions">
+                    <button type="button" onclick="openTopupModal()" class="liquid-cta menu-submit-btn" style="padding:11px 12px; font-size:13px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                        <span>Пополнить</span>
+                    </button>
+                    <button type="button" onclick="openCalcModal()" class="liquid-glass-subtle sav-secondary-btn">
+                        <span>Калькулятор %</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Accounts List Header -->
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:0 4px;">
+                <h2 class="stat-section-title" style="padding:0;">Наши счета и вклады</h2>
+                <span id="savAccountsCount" class="menu-label-md" style="font-weight:500;">0 счетов</span>
+            </div>
+
+            <div id="savAccountsList" style="display:flex; flex-direction:column; gap:10px;">Загрузка...</div>
         </div>
 
         <!-- РАСХОДЫ -->
@@ -3277,6 +4064,193 @@
         </button>
     </nav>
 
+    <!-- МОДАЛЬНЫЕ ОКНА КОПИЛКИ И КАЛЬКУЛЯТОРА -->
+    <!-- 1. Пополнение счёта -->
+    <div id="topup-modal" class="glass-modal-backdrop" onclick="if(event.target===this) closeGlassModal('topup-modal')">
+        <div class="liquid-glass glass-modal-sheet">
+            <div class="glass-modal-header">
+                <h3 class="glass-modal-title">Пополнение счёта</h3>
+                <button type="button" onclick="closeGlassModal('topup-modal')" aria-label="Закрыть" class="liquid-glass-subtle glass-modal-close">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            </div>
+
+            <label class="glass-field">
+                <span class="menu-label-md">Выберите счёт или вклад</span>
+                <select id="topup-account-select" class="liquid-glass-subtle glass-select" onchange="updateTopupPreview()"></select>
+            </label>
+
+            <div class="glass-field">
+                <span class="menu-label-md">Сумма пополнения (₽)</span>
+                <input id="topup-amount-input" type="text" inputmode="decimal" value="10000" class="liquid-glass-subtle glass-input" style="font-size:18px;" oninput="sanitizeDecimalInput(this); updateTopupPreview()">
+                <div class="glass-chips-row" style="margin-top:4px;">
+                    <button type="button" class="liquid-glass-subtle glass-chip" onclick="setTopupQuick(5000)">+5 000 ₽</button>
+                    <button type="button" class="liquid-glass-subtle glass-chip" onclick="setTopupQuick(10000)">+10 000 ₽</button>
+                    <button type="button" class="liquid-glass-subtle glass-chip" onclick="setTopupQuick(25000)">+25 000 ₽</button>
+                    <button type="button" class="liquid-glass-subtle glass-chip" onclick="setTopupQuick(50000)">+50 000 ₽</button>
+                </div>
+            </div>
+
+            <div class="liquid-glass-subtle glass-calc-result">
+                <div class="glass-calc-row">
+                    <span>Новый баланс:</span>
+                    <strong id="topup-preview-balance" style="color:#191B23;">0 ₽</strong>
+                </div>
+                <div class="glass-calc-row">
+                    <span>Новый доход в месяц:</span>
+                    <strong id="topup-preview-interest" style="color:#006D30;">+0 ₽/мес</strong>
+                </div>
+            </div>
+
+            <button id="confirm-topup-btn" type="button" onclick="confirmTopup()" class="liquid-cta menu-submit-btn">Пополнить и сохранить</button>
+        </div>
+    </div>
+
+    <!-- 2. Добавить / Редактировать счёт или вклад -->
+    <div id="account-modal" class="glass-modal-backdrop" onclick="if(event.target===this) closeGlassModal('account-modal')">
+        <div class="liquid-glass glass-modal-sheet">
+            <div class="glass-modal-header">
+                <h3 id="account-modal-title" class="glass-modal-title">Новый счёт или вклад</h3>
+                <button type="button" onclick="closeGlassModal('account-modal')" aria-label="Закрыть" class="liquid-glass-subtle glass-modal-close">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            </div>
+
+            <label class="glass-field">
+                <span class="menu-label-md">Название счёта / вклада</span>
+                <input id="acc-name-input" type="text" placeholder="Например: Вклад Т-Банк" class="liquid-glass-subtle glass-input">
+            </label>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <label class="glass-field">
+                    <span class="menu-label-md">Положили (₽)</span>
+                    <input id="acc-balance-input" type="text" inputmode="decimal" value="100000" class="liquid-glass-subtle glass-input" oninput="sanitizeDecimalInput(this); updateAccountModalPreview()">
+                </label>
+                <label class="glass-field">
+                    <span class="menu-label-md">Ставка (% год.)</span>
+                    <input id="acc-rate-input" type="text" inputmode="decimal" value="18" class="liquid-glass-subtle glass-input" oninput="sanitizeDecimalInput(this); updateAccountModalPreview()">
+                </label>
+            </div>
+
+            <div class="glass-field">
+                <span class="menu-label-md">Срок (мес, 0 = бессрочный счёт)</span>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <input id="acc-term-input" type="number" min="0" max="120" value="0" class="liquid-glass-subtle glass-input" style="width:92px;" oninput="updateAccountModalPreview()">
+                    <div class="glass-chips-row">
+                        <button type="button" class="liquid-glass-subtle glass-chip" onclick="setAccTerm(0)">Бессроч.</button>
+                        <button type="button" class="liquid-glass-subtle glass-chip" onclick="setAccTerm(3)">3 мес</button>
+                        <button type="button" class="liquid-glass-subtle glass-chip" onclick="setAccTerm(6)">6 мес</button>
+                        <button type="button" class="liquid-glass-subtle glass-chip" onclick="setAccTerm(12)">12 мес</button>
+                    </div>
+                </div>
+            </div>
+
+            <label class="glass-field">
+                <span class="menu-label-md">Владелец</span>
+                <select id="acc-owner-select" class="liquid-glass-subtle glass-select">
+                    <option value="all">Общий (Максим + Яся)</option>
+                    <option value="maxim">Максим</option>
+                    <option value="yasya">Яся</option>
+                </select>
+            </label>
+
+            <div class="liquid-glass-subtle glass-switch-row" onclick="toggleAccountCap()">
+                <div>
+                    <span class="menu-label-md" style="display:block; color:#191B23;">Ежемесячная капитализация</span>
+                    <span style="font-size:11.5px; color:#424654;">Проценты остаются на вкладе и работают дальше</span>
+                </div>
+                <div id="acc-cap-switch" class="glass-switch-pill"></div>
+            </div>
+
+            <div class="liquid-glass-subtle glass-calc-result">
+                <div class="glass-calc-row">
+                    <span>Доход в месяц (средн.):</span>
+                    <strong id="acc-preview-month" style="color:#006D30;">+1 500 ₽</strong>
+                </div>
+                <div id="acc-preview-term-row" class="glass-calc-row" style="display:none;">
+                    <span id="acc-preview-term-label">За 6 мес:</span>
+                    <strong id="acc-preview-term-val" style="color:#0047AF;">+9 000 ₽</strong>
+                </div>
+            </div>
+
+            <button id="save-account-btn" type="button" onclick="saveAccountForm()" class="liquid-cta menu-submit-btn">Сохранить в таблицу</button>
+            <button id="delete-account-btn" type="button" onclick="deleteEditingAccount()" class="glass-danger-btn" style="display:none;">Удалить счёт</button>
+        </div>
+    </div>
+
+    <!-- 3. Быстрый Калькулятор доходности вклада -->
+    <div id="calc-modal" class="glass-modal-backdrop" onclick="if(event.target===this) closeGlassModal('calc-modal')">
+        <div class="liquid-glass glass-modal-sheet">
+            <div class="glass-modal-header">
+                <h3 class="glass-modal-title">Калькулятор вклада и счёта</h3>
+                <button type="button" onclick="closeGlassModal('calc-modal')" aria-label="Закрыть" class="liquid-glass-subtle glass-modal-close">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            </div>
+
+            <div class="glass-field">
+                <span class="menu-label-md">Сколько кладём (₽)</span>
+                <input id="calc-amount-input" type="text" inputmode="decimal" value="100000" class="liquid-glass-subtle glass-input" style="font-size:18px;" oninput="sanitizeDecimalInput(this); updateCalcPreview()">
+                <div class="glass-chips-row" style="margin-top:4px;">
+                    <button type="button" class="liquid-glass-subtle glass-chip" onclick="setCalcVal('amount', 50000)">50 000</button>
+                    <button type="button" class="liquid-glass-subtle glass-chip" onclick="setCalcVal('amount', 100000)">100 000</button>
+                    <button type="button" class="liquid-glass-subtle glass-chip" onclick="setCalcVal('amount', 300000)">300 000</button>
+                    <button type="button" class="liquid-glass-subtle glass-chip" onclick="setCalcVal('amount', 500000)">500 000</button>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div class="glass-field">
+                    <span class="menu-label-md">Ставка (% год.)</span>
+                    <input id="calc-rate-input" type="text" inputmode="decimal" value="20" class="liquid-glass-subtle glass-input" oninput="sanitizeDecimalInput(this); updateCalcPreview()">
+                    <div class="glass-chips-row" style="margin-top:2px;">
+                        <button type="button" class="liquid-glass-subtle glass-chip" onclick="setCalcVal('rate', 16)">16%</button>
+                        <button type="button" class="liquid-glass-subtle glass-chip" onclick="setCalcVal('rate', 18)">18%</button>
+                        <button type="button" class="liquid-glass-subtle glass-chip" onclick="setCalcVal('rate', 21)">21%</button>
+                    </div>
+                </div>
+                <div class="glass-field">
+                    <span class="menu-label-md">Срок (мес.)</span>
+                    <input id="calc-term-input" type="number" min="1" max="120" value="6" class="liquid-glass-subtle glass-input" oninput="updateCalcPreview()">
+                    <div class="glass-chips-row" style="margin-top:2px;">
+                        <button type="button" class="liquid-glass-subtle glass-chip" onclick="setCalcVal('term', 3)">3 м</button>
+                        <button type="button" class="liquid-glass-subtle glass-chip" onclick="setCalcVal('term', 6)">6 м</button>
+                        <button type="button" class="liquid-glass-subtle glass-chip" onclick="setCalcVal('term', 12)">12 м</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="liquid-glass-subtle glass-switch-row" onclick="toggleCalcCap()">
+                <div>
+                    <span class="menu-label-md" style="display:block; color:#191B23;">Капитализация процентов</span>
+                    <span style="font-size:11.5px; color:#424654;">Сложный процент каждый месяц</span>
+                </div>
+                <div id="calc-cap-switch" class="glass-switch-pill on"></div>
+            </div>
+
+            <div class="liquid-glass-subtle glass-calc-result">
+                <div class="glass-calc-row">
+                    <span>Получим за 1-й месяц:</span>
+                    <strong id="calc-res-first" style="color:#006D30;">+1 667 ₽</strong>
+                </div>
+                <div class="glass-calc-row">
+                    <span>В среднем в месяц:</span>
+                    <strong id="calc-res-avg" style="color:#006D30;">+1 738 ₽/мес</strong>
+                </div>
+                <div class="glass-calc-row">
+                    <span id="calc-res-term-label">Всего % за 6 мес:</span>
+                    <strong id="calc-res-total-profit" style="color:#0047AF;">+10 426 ₽</strong>
+                </div>
+                <div class="glass-calc-row" style="padding-top:6px; border-top:1px solid #DCE0EC;">
+                    <span style="font-weight:600; color:#191B23;">Итого заберём:</span>
+                    <strong id="calc-res-final" style="font-size:16px; color:#191B23;">110 426 ₽</strong>
+                </div>
+            </div>
+
+            <button type="button" onclick="applyCalcToNewAccount()" class="liquid-cta menu-submit-btn">➕ Открыть такой вклад в Копилке</button>
+        </div>
+    </div>
+
     <!-- ИНТЕРАКТИВНЫЙ ПИТОМЕЦ (МЕЙН-КУН) -->
     <div id="cat-companion-layer" aria-hidden="true">
         <div id="cat-pet" role="button" aria-label="Погладить кошку">
@@ -3317,6 +4291,11 @@
         var isSavingInProgress = false;
         var pendingSaveNeeded = false;
         var saveStatusTimeout = null;
+        var isIncomeDirty = false;
+        var incomeAutoSaveTimer = null;
+        var isIncomeSaving = false;
+        var pendingIncomeSave = false;
+        var incomeSaveStatusTimeout = null;
         var currentUser = localStorage.getItem('budget_user') || 'maxim';
         var currentMonthDataFull = null;
         var currentMonthData = {};
@@ -3550,6 +4529,9 @@
             if (isDayDirty) {
                 performAutoSave(false);
             }
+            if (isIncomeDirty) {
+                performIncomeAutoSave(false);
+            }
             haptic('selection');
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
@@ -3568,7 +4550,7 @@
                     tg.BackButton.onClick(() => {
                         haptic('light');
                         if (pageId === 'page-expense-months' || pageId === 'page-mandatory-payments') showPage('page-expense-daily');
-                        else if (pageId === 'page-income-months') showPage('page-income-form');
+                        else if (pageId === 'page-income-months' || pageId === 'page-savings') showPage('page-income-form');
                         else if (pageId === 'page-statistics-months') showPage('page-statistics-view');
                         else showTab('main');
                     });
@@ -3580,6 +4562,9 @@
         function showTab(tabName) {
             if (isDayDirty) {
                 performAutoSave(false);
+            }
+            if (isIncomeDirty) {
+                performIncomeAutoSave(false);
             }
             haptic('selection');
             currentActiveTab = tabName;
@@ -3781,21 +4766,26 @@
                 }, { passive: true });
             });
 
-            // Свайп для 3-позиционного тумблера аналитики
-            const statTrack = document.querySelector('.stat-toggle-track');
-            if (statTrack) {
+            // Свайп для 3-позиционных тумблеров (аналитика, доходы, копилка)
+            [
+                { sel: '.stat-toggle-track', getMode: () => currentStatFilter, setMode: switchStatUser },
+                { sel: '.inc-toggle-track', getMode: () => currentIncomeScope, setMode: switchIncomeScope },
+                { sel: '.sav-toggle-track', getMode: () => currentSavingsScope, setMode: switchSavingsScope }
+            ].forEach(cfg => {
+                const track = document.querySelector(cfg.sel);
+                if (!track) return;
                 let startX = 0;
                 let startY = 0;
                 let isHorizontalSwipe = false;
 
-                statTrack.addEventListener('touchstart', (e) => {
+                track.addEventListener('touchstart', (e) => {
                     if (e.touches.length !== 1) return;
                     startX = e.touches[0].clientX;
                     startY = e.touches[0].clientY;
                     isHorizontalSwipe = false;
                 }, { passive: true });
 
-                statTrack.addEventListener('touchmove', (e) => {
+                track.addEventListener('touchmove', (e) => {
                     if (e.touches.length !== 1) return;
                     const dx = e.touches[0].clientX - startX;
                     const dy = e.touches[0].clientY - startY;
@@ -3804,21 +4794,21 @@
                     }
                 }, { passive: true });
 
-                statTrack.addEventListener('touchend', (e) => {
+                track.addEventListener('touchend', (e) => {
                     if (!isHorizontalSwipe) return;
                     const endX = e.changedTouches[0].clientX;
                     const dx = endX - startX;
                     const modes = ['all', 'maxim', 'yasya'];
-                    let idx = modes.indexOf(currentStatFilter);
+                    let idx = modes.indexOf(cfg.getMode());
                     if (idx === -1) idx = 0;
                     if (dx > 25 && idx < 2) {
-                        switchStatUser(modes[idx + 1]);
+                        cfg.setMode(modes[idx + 1]);
                     } else if (dx < -25 && idx > 0) {
-                        switchStatUser(modes[idx - 1]);
+                        cfg.setMode(modes[idx - 1]);
                     }
                     isHorizontalSwipe = false;
                 }, { passive: true });
-            }
+            });
         }
 
         // ================= БЫСТРЫЙ ВВОД РАСХОДА =================
@@ -4380,95 +5370,284 @@
             document.getElementById('statContent').style.display = 'flex';
         }
 
-        // ================= ДОХОДЫ =================
+        // ================= ДОХОДЫ И КОПИЛКА =================
         let currentIncomeMonth = '';
+        let currentIncomeScope = 'all'; // 'all' | 'maxim' | 'yasya'
+        let currentSavingsScope = 'all';
+        window.currentSavingsData = [];
+        let editingAccountId = null;
+        let accCapEnabled = false;
+        let calcCapEnabled = true;
 
-        function getIncomeIcon(name) {
-            const lower = name.toLowerCase();
-            if (lower.includes('зарплата')) return { icon: '💼', bg: '#E8F5E9', color: '#2E7D32' };
-            if (lower.includes('аванс')) return { icon: '💵', bg: '#E3F2FD', color: '#1565C0' };
-            if (lower.includes('премия')) return { icon: '🎉', bg: '#FFF8E1', color: '#F57F17' };
-            if (lower.includes('кэшбэк')) return { icon: '💳', bg: '#FFFDE7', color: '#FBC02D' };
-            if (lower.includes('стипендия')) return { icon: '🎓', bg: '#EDE7F6', color: '#512DA8' };
-            if (lower.includes('остаток')) return { icon: '🏦', bg: '#ECEFF1', color: '#455A64' };
-            if (lower.includes('другие')) return { icon: '✨', bg: '#F3E5F5', color: '#7B1FA2' };
-            return { icon: '💰', bg: '#E8F5E9', color: '#2E7D32' };
+        const incomeSvgPaths = {
+            bank: "M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z",
+            work: "M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z",
+            payments: "M19 14V6c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-9-1c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm13-6v11c0 1.1-.9 2-2 2H4v-2h17V7h2z",
+            celebration: "M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z",
+            card: "M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z",
+            school: "M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z",
+            sparkle: "M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5z"
+        };
+
+        function getIncomeIconSvg(name) {
+            const lower = (name || '').toLowerCase();
+            if (lower.includes('зарплата')) return incomeSvgPaths.work;
+            if (lower.includes('аванс')) return incomeSvgPaths.payments;
+            if (lower.includes('премия')) return incomeSvgPaths.celebration;
+            if (lower.includes('кэшбэк')) return incomeSvgPaths.card;
+            if (lower.includes('стипендия')) return incomeSvgPaths.school;
+            if (lower.includes('остаток')) return incomeSvgPaths.bank;
+            if (lower.includes('другие')) return incomeSvgPaths.sparkle;
+            return incomeSvgPaths.payments;
         }
 
-        function getPersonTag(name) {
-            const lower = name.toLowerCase();
-            if (lower.includes('максим')) return '<span class="person-tag tag-maxim">Максим</span>';
-            if (lower.includes('яся')) return '<span class="person-tag tag-yasya">Яся</span>';
-            return '<span class="person-tag tag-general">Общее</span>';
+        function getIncomeOwnerInfo(item) {
+            const u = (item.user || '').toLowerCase();
+            const lower = (item.name || '').toLowerCase();
+            if (u === 'maxim' || lower.includes('максим')) return { owner: 'maxim', label: 'МАКСИМ' };
+            if (u === 'yasya' || lower.includes('яся')) return { owner: 'yasya', label: 'ЯСЯ' };
+            return { owner: 'all', label: 'ОБЩЕЕ' };
+        }
+
+        function switchIncomeScope(scope) {
+            haptic('selection');
+            currentIncomeScope = scope;
+            const track = document.querySelector('.inc-toggle-track');
+            if (track) {
+                track.classList.toggle('is-maxim', scope === 'maxim');
+                track.classList.toggle('is-yasya', scope === 'yasya');
+            }
+            ['All', 'Maxim', 'Yasya'].forEach(n => {
+                document.getElementById('incToggle' + n)?.classList.remove('active');
+            });
+            const idMap = { all: 'incToggleAll', maxim: 'incToggleMaxim', yasya: 'incToggleYasya' };
+            document.getElementById(idMap[scope])?.classList.add('active');
+            renderIncomeList();
+            renderSavingsSummaryInIncome();
         }
 
         function calculateIncomeTotal() {
             let total = 0;
             if (window.currentIncomeData) {
                 window.currentIncomeData.forEach(item => {
-                    const el = document.getElementById('inc_' + item.row);
-                    if (el && el.value) {
-                        total += parseFloat(el.value.replace(',', '.')) || 0;
+                    const info = getIncomeOwnerInfo(item);
+                    if (currentIncomeScope === 'all' || info.owner === currentIncomeScope || info.owner === 'all') {
+                        const raw = item.amount !== undefined && item.amount !== null ? String(item.amount) : '';
+                        total += parseFloat(raw.replace(',', '.')) || 0;
                     }
                 });
             }
-            document.getElementById('incomeTotal').innerText = formatMoney(total);
+            const totalEl = document.getElementById('incomeTotal');
+            if (totalEl) totalEl.innerText = formatMoney(total) + ' ₽';
+        }
+
+        function renderIncomeList() {
+            const container = document.getElementById('incomeContainer');
+            if (!container || !window.currentIncomeData) return;
+
+            const filtered = window.currentIncomeData.filter(item => {
+                const info = getIncomeOwnerInfo(item);
+                return currentIncomeScope === 'all' || info.owner === currentIncomeScope || info.owner === 'all';
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="liquid-glass" style="border-radius:20px; text-align:center; padding:24px; color:#424654; font-size:14px;">Нет источников дохода для выбранного фильтра</div>';
+                calculateIncomeTotal();
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(item => {
+                const svgPath = getIncomeIconSvg(item.name);
+                const info = getIncomeOwnerInfo(item);
+                const displayAmt = item.amount !== undefined && item.amount !== null && String(item.amount).trim() !== ''
+                    ? String(item.amount).replace('.', ',')
+                    : '';
+                html += `<div class="liquid-glass inc-glass-row">
+                    <div class="category-left">
+                        <div class="inc-icon-badge" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="${svgPath}"/></svg>
+                        </div>
+                        <div class="category-text-wrap">
+                            <span class="inc-source-name">${item.name}</span>
+                            <span class="inc-owner-pill ${info.owner}">${info.label}</span>
+                        </div>
+                    </div>
+                    <div class="liquid-glass-subtle inc-amount-box">
+                        <input type="text" id="inc_${item.row}" class="inc-amount-input" value="${displayAmt}" placeholder="0" inputmode="decimal" onfocus="this.select()" onblur="if(isIncomeDirty) performIncomeAutoSave(false)" oninput="onIncomeInput(this, ${item.row})">
+                        <span class="inc-amount-rub">₽</span>
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html;
+            calculateIncomeTotal();
         }
 
         function onIncomeInput(input, row) {
-            sanitizeDecimalInput(input);
+            const cleanVal = sanitizeDecimalInput(input);
+            if (window.currentIncomeData) {
+                const target = window.currentIncomeData.find(x => x.row === row);
+                if (target) {
+                    target.amount = cleanVal ? cleanVal.replace(',', '.') : '';
+                }
+            }
             calculateIncomeTotal();
+            triggerIncomeAutoSave(false);
+        }
+
+        function setIncomeSaveStatus(status) {
+            const el = document.getElementById('incomeSaveStatus');
+            if (!el) return;
+            if (incomeSaveStatusTimeout) {
+                clearTimeout(incomeSaveStatusTimeout);
+                incomeSaveStatusTimeout = null;
+            }
+            if (status === 'saving') {
+                el.className = 'save-status-indicator saving visible';
+                el.innerHTML = `<svg class="sync-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>`;
+            } else if (status === 'saved') {
+                el.className = 'save-status-indicator saved visible';
+                el.innerHTML = `<svg class="check-pop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+                incomeSaveStatusTimeout = setTimeout(() => {
+                    el.classList.add('fade');
+                    incomeSaveStatusTimeout = setTimeout(() => {
+                        el.className = 'save-status-indicator';
+                        el.innerHTML = '';
+                    }, 1200);
+                }, 2200);
+            } else if (status === 'error') {
+                el.className = 'save-status-indicator error visible';
+                el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+                incomeSaveStatusTimeout = setTimeout(() => {
+                    el.className = 'save-status-indicator';
+                    el.innerHTML = '';
+                }, 4000);
+            } else {
+                el.className = 'save-status-indicator';
+                el.innerHTML = '';
+            }
+        }
+
+        function triggerIncomeAutoSave(immediate = false) {
+            isIncomeDirty = true;
+            if (incomeAutoSaveTimer) {
+                clearTimeout(incomeAutoSaveTimer);
+                incomeAutoSaveTimer = null;
+            }
+            if (immediate) {
+                performIncomeAutoSave(false);
+            } else {
+                setIncomeSaveStatus('saving');
+                incomeAutoSaveTimer = setTimeout(() => {
+                    performIncomeAutoSave(false);
+                }, 1200);
+            }
+        }
+
+        async function performIncomeAutoSave(isManual = false) {
+            if (incomeAutoSaveTimer) {
+                clearTimeout(incomeAutoSaveTimer);
+                incomeAutoSaveTimer = null;
+            }
+            if (!window.currentIncomeData || !currentIncomeMonth) return;
+            if (isIncomeSaving) {
+                pendingIncomeSave = true;
+                return;
+            }
+
+            const targetMonth = currentIncomeMonth;
+            const items = window.currentIncomeData.map(item => ({
+                row: item.row,
+                amount: item.amount !== undefined && item.amount !== null ? String(item.amount).replace(',', '.').trim() : ''
+            }));
+
+            isIncomeSaving = true;
+            setIncomeSaveStatus('saving');
+            const btn = document.querySelector('#page-income-form .save-btn');
+            if (isManual && btn) btn.innerText = "⏳ Сохранение...";
+
+            try {
+                const res = await fetch('/api/income', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ month_str: targetMonth, items: items })
+                });
+                const resJson = await res.json();
+                if (resJson.status === 'ok') {
+                    if (targetMonth === currentIncomeMonth) {
+                        isIncomeDirty = false;
+                    }
+                    setIncomeSaveStatus('saved');
+                    if (isManual) {
+                        showToast('Доходы успешно сохранены!');
+                        if (window.LiraPet) window.LiraPet.react('income');
+                    }
+                    loadMainSummary();
+                } else {
+                    setIncomeSaveStatus('error');
+                    if (isManual) showToast(resJson.message || 'Ошибка сохранения', true);
+                }
+            } catch (e) {
+                setIncomeSaveStatus('error');
+                if (isManual) showToast('Ошибка сети при сохранении', true);
+            } finally {
+                isIncomeSaving = false;
+                if (btn) btn.innerText = "💾 Сохранить доходы";
+                if (pendingIncomeSave) {
+                    pendingIncomeSave = false;
+                    performIncomeAutoSave(false);
+                }
+            }
+        }
+
+        async function saveIncome() {
+            haptic('medium');
+            await performIncomeAutoSave(true);
         }
 
         async function openIncome(monthStr) {
             haptic('medium');
             currentIncomeMonth = monthStr;
-            document.getElementById('incomeTitle').innerText = monthStr;
+            const mParts = monthStr.split(' ');
+            const mCap = mParts[0].charAt(0).toUpperCase() + mParts[0].slice(1);
+            document.getElementById('incomeTitle').innerText = mParts[1] ? `${mCap} ${mParts[1]}` : mCap;
             showPage('page-income-form');
+            setIncomeSaveStatus('');
             document.getElementById('incomeContainer').innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted);">Загрузка...</div>';
 
-            let mName = monthStr.split(' ')[0];
+            let mName = mParts[0];
             let mIdx = monthsRu.indexOf(mName);
-            document.getElementById('incBtnPrev').disabled = (mIdx === 0);
-            document.getElementById('incBtnNext').disabled = (mIdx === 11);
 
             try {
-                const res = await fetch(`/api/income?month=${encodeURIComponent(monthStr)}`);
+                const [res, savRes] = await Promise.all([
+                    fetch(`/api/income?month=${encodeURIComponent(monthStr)}`),
+                    fetch(`/api/savings?month=${encodeURIComponent(monthStr)}`)
+                ]);
                 const json = await res.json();
+                const savJson = await savRes.json();
+
+                if (savJson.status === "ok") {
+                    window.currentSavingsData = savJson.accounts || [];
+                } else {
+                    window.currentSavingsData = [];
+                }
+                renderSavingsSummaryInIncome();
+
                 const incSaveBtn = document.querySelector('#page-income-form .save-btn');
-                const incTotalCard = document.querySelector('#page-income-form .daily-total-card');
+                const incTotalCard = document.querySelector('#page-income-form .inc-total-hero-card');
+                const savBanner = document.getElementById('incomeSavingsCard');
 
                 if (json.status === "ok") {
-                    if (incSaveBtn) incSaveBtn.style.display = 'block';
+                    if (incSaveBtn) incSaveBtn.style.display = 'flex';
                     if (incTotalCard) incTotalCard.style.display = 'flex';
-                    let html = '';
-                    let totalInc = 0;
-                    json.data.forEach(item => {
-                        const iconData = getIncomeIcon(item.name);
-                        const tagHtml = getPersonTag(item.name);
-                        const amt = parseFloat(item.amount) || 0;
-                        totalInc += amt;
-                        const displayAmt = item.amount ? String(item.amount).replace('.', ',') : '';
-                        html += `<div class="category-row">
-                            <div class="category-left">
-                                <div class="category-icon-box" style="background:${iconData.bg}; color:${iconData.color};">${iconData.icon}</div>
-                                <div class="category-text-wrap">
-                                    <span class="category-name">${item.name}</span>
-                                    ${tagHtml}
-                                </div>
-                            </div>
-                            <div class="category-input-wrap">
-                                <input type="text" id="inc_${item.row}" class="category-input" value="${displayAmt}" placeholder="0" inputmode="decimal" oninput="onIncomeInput(this, ${item.row})">
-                                <span class="currency-symbol">₽</span>
-                            </div>
-                        </div>`;
-                    });
-                    document.getElementById('incomeContainer').innerHTML = html;
+                    if (savBanner) savBanner.style.display = 'flex';
                     window.currentIncomeData = json.data;
-                    document.getElementById('incomeTotal').innerText = formatMoney(totalInc);
+                    isIncomeDirty = false;
+                    renderIncomeList();
                 } else if (json.status === "sheet_not_found" || json.sheet_exists === false) {
                     if (incSaveBtn) incSaveBtn.style.display = 'none';
                     if (incTotalCard) incTotalCard.style.display = 'none';
+                    if (savBanner) savBanner.style.display = 'none';
                     document.getElementById('incomeContainer').innerHTML = `
                         <div class="empty-sheet-card">
                             <div style="font-size: 42px; margin-bottom: 10px;">📑</div>
@@ -4476,7 +5655,7 @@
                                 Лист «${monthStr}» ещё не создан
                             </div>
                             <div style="font-size: 13.5px; color: var(--text-muted); line-height: 1.45; margin-bottom: 20px; max-width: 290px;">
-                                Создайте лист в Google Таблице в один клик, чтобы вносить доходы!
+                                Создайте лист в Google Таблице в один клик, чтобы вносить доходы и вести вклады!
                             </div>
                             <button class="create-sheet-btn" onclick="createMonthSheet('${monthStr}', ${mIdx}, ${currentYear}).then(() => openIncome('${monthStr}'))">
                                 ➕ Создать лист на ${mName}
@@ -4501,35 +5680,404 @@
             }
         }
 
-        async function saveIncome() {
-            if (!window.currentIncomeData) return;
-            haptic('medium');
-            const btn = document.querySelector('#page-income-form .save-btn');
-            btn.innerText = "⏳ Сохранение...";
-            const items = [];
-            window.currentIncomeData.forEach(item => {
-                const el = document.getElementById('inc_' + item.row);
-                const v = el ? el.value.replace(',', '.').trim() : '';
-                items.push({ row: item.row, amount: v });
-            });
-            try {
-                const res = await fetch('/api/income', {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ month_str: currentIncomeMonth, items: items })
-                });
-                const resJson = await res.json();
-                if (resJson.status === 'ok') {
-                    showToast('Доходы успешно сохранены!');
-                    if (window.LiraPet) window.LiraPet.react('income');
-                    loadMainSummary();
-                } else {
-                    showToast(resJson.message || 'Ошибка сохранения', true);
-                }
-            } catch (e) {
-                showToast('Ошибка сети при сохранении', true);
-            } finally {
-                btn.innerText = "💾 Сохранить доходы";
+        // ================= КОПИЛКА (ВКЛАДЫ, СЧЕТА И КАЛЬКУЛЯТОР) =================
+        function calcDepositMetrics(principal, annualRate, termMonths, capitalization) {
+            const p = Math.max(0, parseFloat(principal) || 0);
+            const r = Math.max(0, parseFloat(annualRate) || 0);
+            const n = Math.max(0, parseInt(termMonths, 10) || 0);
+            const monthlyRate = r / 100 / 12;
+            const firstMonth = p * monthlyRate;
+
+            if (n <= 0) {
+                const yearly = capitalization ? p * (Math.pow(1 + monthlyRate, 12) - 1) : firstMonth * 12;
+                return { firstMonth, avgMonthly: firstMonth, termProfit: 0, yearly, finalAmount: p };
             }
+
+            if (capitalization) {
+                const finalAmount = p * Math.pow(1 + monthlyRate, n);
+                const termProfit = finalAmount - p;
+                const avgMonthly = termProfit / n;
+                const yearly = p * (Math.pow(1 + monthlyRate, 12) - 1);
+                return { firstMonth, avgMonthly, termProfit, yearly, finalAmount };
+            } else {
+                const termProfit = firstMonth * n;
+                const finalAmount = p + termProfit;
+                const yearly = firstMonth * 12;
+                return { firstMonth, avgMonthly: firstMonth, termProfit, yearly, finalAmount };
+            }
+        }
+
+        function filterSavingsByScope(list, scope) {
+            const arr = Array.isArray(list) ? list : [];
+            if (scope === 'all') return arr;
+            return arr.filter(a => a.owner === scope || a.owner === 'all');
+        }
+
+        function renderSavingsSummaryInIncome() {
+            const amtEl = document.getElementById('incSavingsAmount');
+            const subEl = document.getElementById('incSavingsInterest');
+            if (!amtEl || !subEl) return;
+
+            const list = filterSavingsByScope(window.currentSavingsData, currentIncomeScope);
+            const totalBal = list.reduce((s, a) => s + (parseFloat(a.balance) || 0), 0);
+            const totalMonthly = list.reduce((s, a) => {
+                const m = calcDepositMetrics(a.balance, a.rate, a.term_months, a.capitalization);
+                return s + m.firstMonth;
+            }, 0);
+
+            amtEl.innerText = Math.round(totalBal).toLocaleString('ru-RU') + ' ₽';
+            if (list.length === 0) {
+                subEl.innerText = 'Добавить вклад или счёт';
+            } else {
+                subEl.innerText = `+${Math.round(totalMonthly).toLocaleString('ru-RU')} ₽/мес по вкладам`;
+            }
+        }
+
+        async function openSavingsPage() {
+            haptic('medium');
+            if (!currentIncomeMonth) {
+                const now = new Date();
+                currentIncomeMonth = `${monthsRu[now.getMonth()]} ${currentYear}`;
+            }
+            showPage('page-savings');
+            switchSavingsScope(currentIncomeScope, true);
+            try {
+                const res = await fetch(`/api/savings?month=${encodeURIComponent(currentIncomeMonth)}`);
+                const json = await res.json();
+                if (json.status === 'ok') {
+                    window.currentSavingsData = json.accounts || [];
+                }
+            } catch (e) {}
+            renderSavingsPage();
+            renderSavingsSummaryInIncome();
+        }
+
+        function switchSavingsScope(scope, silent = false) {
+            if (!silent) haptic('selection');
+            currentSavingsScope = scope;
+            const track = document.querySelector('.sav-toggle-track');
+            if (track) {
+                track.classList.toggle('is-maxim', scope === 'maxim');
+                track.classList.toggle('is-yasya', scope === 'yasya');
+            }
+            ['All', 'Maxim', 'Yasya'].forEach(n => {
+                document.getElementById('savToggle' + n)?.classList.remove('active');
+            });
+            const idMap = { all: 'savToggleAll', maxim: 'savToggleMaxim', yasya: 'savToggleYasya' };
+            document.getElementById(idMap[scope])?.classList.add('active');
+            renderSavingsPage();
+        }
+
+        function getSavingsAccountSvg(name) {
+            const l = (name || '').toLowerCase();
+            if (l.includes('отпуск') || l.includes('поезд') || l.includes('путеш')) {
+                return "M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z";
+            }
+            if (l.includes('подуш') || l.includes('резерв') || l.includes('запас')) {
+                return "M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z";
+            }
+            if (l.includes('квартир') || l.includes('ремонт') || l.includes('дом')) {
+                return "M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z";
+            }
+            return "M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z";
+        }
+
+        function renderSavingsPage() {
+            const list = filterSavingsByScope(window.currentSavingsData, currentSavingsScope);
+            const totalBalance = list.reduce((s, a) => s + (parseFloat(a.balance) || 0), 0);
+            const totalMonthly = list.reduce((s, a) => s + calcDepositMetrics(a.balance, a.rate, a.term_months, a.capitalization).firstMonth, 0);
+            const totalYearly = list.reduce((s, a) => s + calcDepositMetrics(a.balance, a.rate, a.term_months, a.capitalization).yearly, 0);
+            const weightedRate = totalBalance > 0
+                ? list.reduce((s, a) => s + (parseFloat(a.balance) || 0) * (parseFloat(a.rate) || 0), 0) / totalBalance
+                : 0;
+
+            const fmt = (v) => Math.round(v).toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('savTotalSaved').innerText = fmt(totalBalance);
+            document.getElementById('savAvgRate').innerText = `~${weightedRate.toFixed(1)}% годовых`;
+            document.getElementById('savMonthlyInterest').innerText = '+' + fmt(totalMonthly);
+            document.getElementById('savYearlyInterest').innerText = '+' + fmt(totalYearly);
+
+            const n = list.length;
+            const countWord = n === 1 ? 'счёт' : (n >= 2 && n <= 4 ? 'счёта' : 'счетов');
+            document.getElementById('savAccountsCount').innerText = `${n} ${countWord}`;
+
+            const listEl = document.getElementById('savAccountsList');
+            if (!listEl) return;
+
+            if (list.length === 0) {
+                listEl.innerHTML = `
+                <div class="liquid-glass" style="border-radius:24px; text-align:center; padding:26px 18px; color:#424654;">
+                    <div style="font-size:32px; margin-bottom:8px;">🏦</div>
+                    <div style="font-size:15px; font-weight:700; color:#191B23; margin-bottom:6px;">Пока нет вкладов или счетов</div>
+                    <div style="font-size:13px; color:#424654; margin-bottom:14px;">Добавьте первый счёт — он сохранится прямо в Google Таблицу</div>
+                    <button type="button" onclick="openAccountModal(null)" class="liquid-cta menu-submit-btn" style="width:auto; padding:10px 20px;">+ Добавить счёт</button>
+                </div>`;
+                return;
+            }
+
+            listEl.innerHTML = list.map(acc => {
+                const m = calcDepositMetrics(acc.balance, acc.rate, acc.term_months, acc.capitalization);
+                const ownerLbl = acc.owner === 'maxim' ? 'Максим' : (acc.owner === 'yasya' ? 'Яся' : 'Общий');
+                const termBadge = acc.term_months > 0
+                    ? `${acc.term_months} мес${acc.capitalization ? ' · капит.' : ''}`
+                    : (acc.capitalization ? 'Бессрочный · капит.' : 'Бессрочный');
+                const yieldLine = acc.term_months > 0
+                    ? `+${fmt(m.avgMonthly)}/мес · +${fmt(m.termProfit)} за ${acc.term_months} м`
+                    : `+${fmt(m.firstMonth)}/мес · +${fmt(m.yearly)}/год`;
+                const svgPath = getSavingsAccountSvg(acc.name);
+
+                return `
+                <article class="liquid-glass sav-account-card">
+                    <div class="sav-account-top">
+                        <div class="sav-account-left">
+                            <div class="sav-account-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="${svgPath}"/></svg>
+                            </div>
+                            <div style="min-width:0;">
+                                <h3 class="sav-account-name">${acc.name}</h3>
+                                <div class="sav-account-meta">
+                                    <span>${ownerLbl}</span>
+                                    <span class="sav-account-rate">· ${acc.rate}% год.</span>
+                                    <span>· ${termBadge}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sav-card-btns">
+                            <button type="button" onclick="openTopupModal(${acc.id})" class="liquid-glass-subtle sav-topup-pill">+ Пополнить</button>
+                            <button type="button" onclick="openAccountModal(${acc.id})" aria-label="Редактировать" class="liquid-glass-subtle sav-edit-btn">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="sav-account-bottom">
+                        <span class="sav-account-balance">${fmt(acc.balance)}</span>
+                        <span class="sav-account-yield">${yieldLine}</span>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        async function persistSavingsToSheet(nextAccounts) {
+            const monthStr = currentIncomeMonth || `${monthsRu[new Date().getMonth()]} ${currentYear}`;
+            const res = await fetch('/api/savings', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ month_str: monthStr, accounts: nextAccounts })
+            });
+            const json = await res.json();
+            if (json.status === 'ok') {
+                window.currentSavingsData = json.accounts || nextAccounts;
+                renderSavingsPage();
+                renderSavingsSummaryInIncome();
+                return true;
+            }
+            showToast(json.message || 'Ошибка сохранения счёта', true);
+            return false;
+        }
+
+        function closeGlassModal(id) {
+            const m = document.getElementById(id);
+            if (m) m.classList.remove('open');
+        }
+
+        function openTopupModal(accountId) {
+            const list = window.currentSavingsData || [];
+            if (list.length === 0) {
+                openAccountModal(null);
+                return;
+            }
+            haptic('light');
+            const select = document.getElementById('topup-account-select');
+            select.innerHTML = list.map(a => `<option value="${a.id}">${a.name} (${a.rate}%)</option>`).join('');
+            if (accountId) select.value = String(accountId);
+            updateTopupPreview();
+            document.getElementById('topup-modal').classList.add('open');
+        }
+
+        function setTopupQuick(val) {
+            haptic('selection');
+            const inp = document.getElementById('topup-amount-input');
+            if (inp) inp.value = String(val);
+            updateTopupPreview();
+        }
+
+        function updateTopupPreview() {
+            const id = Number(document.getElementById('topup-account-select').value);
+            const acc = (window.currentSavingsData || []).find(a => a.id === id);
+            const raw = (document.getElementById('topup-amount-input').value || '').replace(',', '.');
+            const amt = Math.max(0, parseFloat(raw) || 0);
+            if (!acc) return;
+            const nextBal = (parseFloat(acc.balance) || 0) + amt;
+            const m = calcDepositMetrics(nextBal, acc.rate, acc.term_months, acc.capitalization);
+            document.getElementById('topup-preview-balance').innerText = Math.round(nextBal).toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('topup-preview-interest').innerText = '+' + Math.round(m.firstMonth).toLocaleString('ru-RU') + ' ₽/мес';
+        }
+
+        async function confirmTopup() {
+            const id = Number(document.getElementById('topup-account-select').value);
+            const raw = (document.getElementById('topup-amount-input').value || '').replace(',', '.');
+            const amt = Math.max(0, parseFloat(raw) || 0);
+            if (amt <= 0) {
+                showToast('Введите сумму пополнения', true);
+                return;
+            }
+            const btn = document.getElementById('confirm-topup-btn');
+            btn.disabled = true;
+            btn.innerText = 'Сохранение...';
+            const next = (window.currentSavingsData || []).map(a => a.id === id ? { ...a, balance: (parseFloat(a.balance) || 0) + amt } : a);
+            const ok = await persistSavingsToSheet(next);
+            btn.disabled = false;
+            btn.innerText = 'Пополнить и сохранить';
+            if (ok) {
+                closeGlassModal('topup-modal');
+                showToast('Копилка пополнена!');
+                if (window.LiraPet) window.LiraPet.react('income');
+            }
+        }
+
+        function openAccountModal(accountId, presetCalc = null) {
+            haptic('light');
+            editingAccountId = accountId || null;
+            const titleEl = document.getElementById('account-modal-title');
+            const delBtn = document.getElementById('delete-account-btn');
+
+            if (editingAccountId) {
+                const acc = (window.currentSavingsData || []).find(a => a.id === editingAccountId);
+                if (!acc) return;
+                titleEl.innerText = 'Редактировать счёт';
+                document.getElementById('acc-name-input').value = acc.name;
+                document.getElementById('acc-balance-input').value = String(acc.balance).replace('.', ',');
+                document.getElementById('acc-rate-input').value = String(acc.rate).replace('.', ',');
+                document.getElementById('acc-term-input').value = String(acc.term_months || 0);
+                document.getElementById('acc-owner-select').value = acc.owner || 'all';
+                accCapEnabled = !!acc.capitalization;
+                delBtn.style.display = 'block';
+            } else {
+                titleEl.innerText = 'Новый счёт или вклад';
+                document.getElementById('acc-name-input').value = presetCalc?.name || '';
+                document.getElementById('acc-balance-input').value = presetCalc ? String(presetCalc.balance) : '100000';
+                document.getElementById('acc-rate-input').value = presetCalc ? String(presetCalc.rate) : '18';
+                document.getElementById('acc-term-input').value = presetCalc ? String(presetCalc.term) : '0';
+                document.getElementById('acc-owner-select').value = currentSavingsScope !== 'all' ? currentSavingsScope : 'all';
+                accCapEnabled = presetCalc ? !!presetCalc.cap : false;
+                delBtn.style.display = 'none';
+            }
+
+            document.getElementById('acc-cap-switch').classList.toggle('on', accCapEnabled);
+            updateAccountModalPreview();
+            document.getElementById('account-modal').classList.add('open');
+        }
+
+        function setAccTerm(months) {
+            haptic('selection');
+            document.getElementById('acc-term-input').value = String(months);
+            updateAccountModalPreview();
+        }
+
+        function toggleAccountCap() {
+            haptic('selection');
+            accCapEnabled = !accCapEnabled;
+            document.getElementById('acc-cap-switch').classList.toggle('on', accCapEnabled);
+            updateAccountModalPreview();
+        }
+
+        function updateAccountModalPreview() {
+            const bal = parseFloat((document.getElementById('acc-balance-input').value || '').replace(',', '.')) || 0;
+            const rate = parseFloat((document.getElementById('acc-rate-input').value || '').replace(',', '.')) || 0;
+            const term = parseInt(document.getElementById('acc-term-input').value, 10) || 0;
+            const m = calcDepositMetrics(bal, rate, term, accCapEnabled);
+            document.getElementById('acc-preview-month').innerText = '+' + Math.round(m.avgMonthly).toLocaleString('ru-RU') + ' ₽/мес';
+
+            const termRow = document.getElementById('acc-preview-term-row');
+            if (term > 0) {
+                termRow.style.display = 'flex';
+                document.getElementById('acc-preview-term-label').innerText = `Всего за ${term} мес (итого ${Math.round(m.finalAmount).toLocaleString('ru-RU')} ₽):`;
+                document.getElementById('acc-preview-term-val').innerText = '+' + Math.round(m.termProfit).toLocaleString('ru-RU') + ' ₽';
+            } else {
+                termRow.style.display = 'none';
+            }
+        }
+
+        async function saveAccountForm() {
+            const name = (document.getElementById('acc-name-input').value || '').trim() || 'Новый вклад';
+            const balance = Math.max(0, parseFloat((document.getElementById('acc-balance-input').value || '').replace(',', '.')) || 0);
+            const rate = Math.max(0, parseFloat((document.getElementById('acc-rate-input').value || '').replace(',', '.')) || 0);
+            const term_months = Math.max(0, parseInt(document.getElementById('acc-term-input').value, 10) || 0);
+            const owner = document.getElementById('acc-owner-select').value || 'all';
+
+            const btn = document.getElementById('save-account-btn');
+            btn.disabled = true;
+            btn.innerText = 'Сохранение...';
+
+            const current = [...(window.currentSavingsData || [])];
+            let next;
+            if (editingAccountId) {
+                next = current.map(a => a.id === editingAccountId ? { ...a, name, balance, rate, term_months, owner, capitalization: accCapEnabled } : a);
+            } else {
+                next = [{ id: Date.now(), name, balance, rate, term_months, owner, capitalization: accCapEnabled }, ...current];
+            }
+
+            const ok = await persistSavingsToSheet(next);
+            btn.disabled = false;
+            btn.innerText = 'Сохранить в таблицу';
+            if (ok) {
+                closeGlassModal('account-modal');
+                showToast(editingAccountId ? 'Счёт обновлён!' : 'Счёт добавлен!');
+            }
+        }
+
+        async function deleteEditingAccount() {
+            if (!editingAccountId) return;
+            if (!confirm('Удалить этот счёт или вклад из Копилки?')) return;
+            const next = (window.currentSavingsData || []).filter(a => a.id !== editingAccountId);
+            const ok = await persistSavingsToSheet(next);
+            if (ok) {
+                closeGlassModal('account-modal');
+                showToast('Счёт удалён');
+            }
+        }
+
+        function openCalcModal() {
+            haptic('light');
+            updateCalcPreview();
+            document.getElementById('calc-modal').classList.add('open');
+        }
+
+        function setCalcVal(field, val) {
+            haptic('selection');
+            if (field === 'amount') document.getElementById('calc-amount-input').value = String(val);
+            if (field === 'rate') document.getElementById('calc-rate-input').value = String(val);
+            if (field === 'term') document.getElementById('calc-term-input').value = String(val);
+            updateCalcPreview();
+        }
+
+        function toggleCalcCap() {
+            haptic('selection');
+            calcCapEnabled = !calcCapEnabled;
+            document.getElementById('calc-cap-switch').classList.toggle('on', calcCapEnabled);
+            updateCalcPreview();
+        }
+
+        function updateCalcPreview() {
+            const p = Math.max(0, parseFloat((document.getElementById('calc-amount-input').value || '').replace(',', '.')) || 0);
+            const r = Math.max(0, parseFloat((document.getElementById('calc-rate-input').value || '').replace(',', '.')) || 0);
+            const t = Math.max(1, parseInt(document.getElementById('calc-term-input').value, 10) || 1);
+            const m = calcDepositMetrics(p, r, t, calcCapEnabled);
+            const fmt = (v) => Math.round(v).toLocaleString('ru-RU') + ' ₽';
+
+            document.getElementById('calc-res-first').innerText = '+' + fmt(m.firstMonth);
+            document.getElementById('calc-res-avg').innerText = '+' + fmt(m.avgMonthly) + '/мес';
+            document.getElementById('calc-res-term-label').innerText = `Всего % за ${t} мес:`;
+            document.getElementById('calc-res-total-profit').innerText = '+' + fmt(m.termProfit);
+            document.getElementById('calc-res-final').innerText = fmt(m.finalAmount);
+        }
+
+        function applyCalcToNewAccount() {
+            const balance = Math.max(0, parseFloat((document.getElementById('calc-amount-input').value || '').replace(',', '.')) || 0);
+            const rate = Math.max(0, parseFloat((document.getElementById('calc-rate-input').value || '').replace(',', '.')) || 0);
+            const term = Math.max(0, parseInt(document.getElementById('calc-term-input').value, 10) || 0);
+            closeGlassModal('calc-modal');
+            openAccountModal(null, { name: `Вклад ${rate}%`, balance, rate, term, cap: calcCapEnabled });
         }
 
         // ================= ОБЯЗАТЕЛЬНЫЕ ПЛАТЕЖИ =================
@@ -5339,10 +6887,13 @@
         function handleDismissKeyboard(e) {
             const active = document.activeElement;
             if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) {
-                if (e.target !== active && !e.target.closest('input, textarea, select, button, #cat-pet, .category-input-wrap, .quick-amount-wrap, .save-btn, .today-chip, .month-chip, .mandatory-chip, .user-toggle-item, .inline-member-toggle, .nav-item, .mandatory-check-wrap, .btn-add-sub, .btn-remove-sub')) {
+                if (e.target !== active && !e.target.closest('input, textarea, select, button, #cat-pet, .glass-modal-sheet, .category-input-wrap, .inc-amount-box, .quick-amount-wrap, .save-btn, .today-chip, .month-chip, .mandatory-chip, .user-toggle-item, .inline-member-toggle, .inc-toggle-track, .sav-toggle-track, .nav-item, .mandatory-check-wrap, .btn-add-sub, .btn-remove-sub')) {
                     active.blur();
                     if (isDayDirty) {
                         performAutoSave(false);
+                    }
+                    if (isIncomeDirty) {
+                        performIncomeAutoSave(false);
                     }
                 }
             }
@@ -5354,10 +6905,14 @@
             if (isDayDirty) {
                 performAutoSave(false);
             }
+            if (isIncomeDirty) {
+                performIncomeAutoSave(false);
+            }
         });
         document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'hidden' && isDayDirty) {
-                performAutoSave(false);
+            if (document.visibilityState === 'hidden') {
+                if (isDayDirty) performAutoSave(false);
+                if (isIncomeDirty) performIncomeAutoSave(false);
             }
         });
 
@@ -5515,7 +7070,7 @@
                 const dockY = getDockBounds().restY;
                 if (y >= dockY - 26) return null;
 
-                const selectors = '.menu-overview-card, .menu-quick-card, .exp-date-card, .exp-glass-row, .stat-overview-card, .stat-rest-list, .summary-card, .daily-total-card, .header-controls';
+                const selectors = '.menu-overview-card, .menu-quick-card, .exp-date-card, .exp-glass-row, .stat-overview-card, .stat-rest-list, .inc-savings-banner, .inc-total-hero-card, .sav-hero-card, .sav-account-card, .summary-card, .daily-total-card, .header-controls';
                 const cards = document.querySelectorAll(selectors);
                 let best = null;
                 let bestDist = 34;

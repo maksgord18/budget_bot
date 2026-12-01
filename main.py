@@ -594,6 +594,189 @@ async def save_mandatory_payments(request: Request):
     except Exception as e:
         return JSONResponse({"status": "error", "message": str(e)})
 
+# ================= ВКЛАДЫ И НАКОПИТЕЛЬНЫЕ СЧЕТА (КОПИЛКА) =================
+SAVINGS_DEFAULT_ROW = 64   # 1-based (строка заголовка рядом с Доходами и Обязательными)
+SAVINGS_DEFAULT_COL = 11   # 1-based (столбец K)
+SAVINGS_HEADERS = ["Вклады и счета", "Сумма", "Ставка %", "Срок (мес)", "Владелец", "Капитализация", "Доход / мес"]
+
+def find_savings_header(vals):
+    for r_idx, row in enumerate(vals):
+        for c_idx, cell in enumerate(row):
+            if "вклады и счета" in str(cell).strip().lower():
+                return r_idx, c_idx
+    return -1, -1
+
+def parse_savings_from_vals(vals):
+    h_row, h_col = find_savings_header(vals)
+    if h_row == -1:
+        return [], -1, -1
+
+    items = []
+    for r_idx in range(h_row + 1, min(len(vals), h_row + 26)):
+        row = vals[r_idx]
+        name = str(row[h_col]).strip() if len(row) > h_col else ""
+        if not name:
+            if len(items) > 0:
+                break
+            continue
+
+        bal_str = clean_val(row[h_col + 1] if len(row) > h_col + 1 else "")
+        rate_str = clean_val(row[h_col + 2] if len(row) > h_col + 2 else "")
+        term_str = clean_val(row[h_col + 3] if len(row) > h_col + 3 else "")
+        owner_raw = str(row[h_col + 4]).strip().lower() if len(row) > h_col + 4 else ""
+        cap_raw = str(row[h_col + 5]).strip().lower() if len(row) > h_col + 5 else ""
+
+        try:
+            balance = float(bal_str) if bal_str else 0.0
+        except ValueError:
+            balance = 0.0
+        try:
+            rate = float(rate_str) if rate_str else 0.0
+        except ValueError:
+            rate = 0.0
+        try:
+            term_months = int(float(term_str)) if term_str else 0
+        except ValueError:
+            term_months = 0
+
+        if "максим" in owner_raw or owner_raw == "maxim":
+            owner = "maxim"
+        elif "яся" in owner_raw or owner_raw == "yasya":
+            owner = "yasya"
+        else:
+            owner = "all"
+
+        capitalization = cap_raw in ["да", "true", "1", "yes", "✓", "v"]
+        items.append({
+            "id": r_idx + 1,
+            "row": r_idx + 1,
+            "name": name,
+            "balance": int(balance) if balance.is_integer() else round(balance, 2),
+            "rate": int(rate) if rate.is_integer() else round(rate, 2),
+            "term_months": max(0, term_months),
+            "owner": owner,
+            "capitalization": capitalization
+        })
+
+    return items, h_row, h_col
+
+def ensure_savings_headers(worksheet, h_row_0=SAVINGS_DEFAULT_ROW - 1, h_col_0=SAVINGS_DEFAULT_COL - 1):
+    cells = [
+        gspread.Cell(row=h_row_0 + 1, col=h_col_0 + 1 + i, value=title)
+        for i, title in enumerate(SAVINGS_HEADERS)
+    ]
+    worksheet.update_cells(cells)
+
+@app.get("/api/savings")
+async def get_savings(month: str):
+    try:
+        try:
+            worksheet = find_worksheet(sh, month)
+        except gspread.WorksheetNotFound:
+            return JSONResponse({
+                "status": "sheet_not_found",
+                "sheet_exists": False,
+                "month_str": month,
+                "accounts": []
+            })
+
+        vals = worksheet.get_all_values()
+        items, h_row, h_col = parse_savings_from_vals(vals)
+        if h_row == -1:
+            ensure_savings_headers(worksheet)
+
+        return JSONResponse({
+            "status": "ok",
+            "month_str": month,
+            "accounts": items
+        })
+    except Exception as e:
+        return JSONResponse({"status": "error", "message": str(e)})
+
+@app.post("/api/savings")
+async def save_savings(request: Request):
+    try:
+        payload = await request.json()
+        month_str = payload.get("month_str")
+        accounts = payload.get("accounts", [])
+
+        try:
+            worksheet = find_worksheet(sh, month_str)
+        except gspread.WorksheetNotFound:
+            return JSONResponse({"status": "error", "message": f"Лист на {month_str} не найден в таблице."})
+
+        vals = worksheet.get_all_values()
+        h_row, h_col = find_savings_header(vals)
+        if h_row == -1:
+            h_row = SAVINGS_DEFAULT_ROW - 1
+            h_col = SAVINGS_DEFAULT_COL - 1
+            ensure_savings_headers(worksheet, h_row, h_col)
+
+        start_row_1 = h_row + 2
+        start_col_1 = h_col + 1
+        end_col_1 = start_col_1 + len(SAVINGS_HEADERS) - 1
+
+        # Очищаем предыдущие строки (до 25 строк), чтобы удалённые счета не оставались в таблице
+        clear_end_row = start_row_1 + 24
+        start_a1 = gspread.utils.rowcol_to_a1(start_row_1, start_col_1)
+        end_a1 = gspread.utils.rowcol_to_a1(clear_end_row, end_col_1)
+        worksheet.batch_clear([f"{start_a1}:{end_a1}"])
+
+        cells_to_update = []
+        saved_accounts = []
+        for idx, acc in enumerate(accounts[:25]):
+            r_1 = start_row_1 + idx
+            name = str(acc.get("name", "")).strip() or "Счёт"
+            try:
+                bal = max(0.0, float(str(acc.get("balance", 0)).replace(',', '.').replace(' ', '')))
+            except ValueError:
+                bal = 0.0
+            try:
+                rate = max(0.0, float(str(acc.get("rate", 0)).replace(',', '.').replace(' ', '')))
+            except ValueError:
+                rate = 0.0
+            try:
+                term_months = max(0, int(float(acc.get("term_months", 0) or 0)))
+            except ValueError:
+                term_months = 0
+
+            owner = str(acc.get("owner", "all")).lower()
+            if owner == "maxim":
+                owner_label = "Максим"
+            elif owner == "yasya":
+                owner_label = "Яся"
+            else:
+                owner = "all"
+                owner_label = "Общий"
+
+            cap = bool(acc.get("capitalization", False))
+            cap_label = "да" if cap else "нет"
+            monthly_inc = round(bal * (rate / 100.0) / 12.0, 2)
+
+            bal_val = int(bal) if bal.is_integer() else round(bal, 2)
+            rate_val = int(rate) if rate.is_integer() else round(rate, 2)
+            row_values = [name, bal_val, rate_val, term_months, owner_label, cap_label, monthly_inc]
+            for c_off, val in enumerate(row_values):
+                cells_to_update.append(gspread.Cell(row=r_1, col=start_col_1 + c_off, value=val))
+
+            saved_accounts.append({
+                "id": r_1,
+                "row": r_1,
+                "name": name,
+                "balance": bal_val,
+                "rate": rate_val,
+                "term_months": term_months,
+                "owner": owner,
+                "capitalization": cap
+            })
+
+        if cells_to_update:
+            worksheet.update_cells(cells_to_update, value_input_option='USER_ENTERED')
+
+        return JSONResponse({"status": "ok", "accounts": saved_accounts})
+    except Exception as e:
+        return JSONResponse({"status": "error", "message": str(e)})
+
 # ================= СОЗДАНИЕ НОВОГО ЛИСТА МЕСЯЦА =================
 @app.post("/api/create-month-sheet")
 async def create_month_sheet(request: Request):
@@ -699,6 +882,38 @@ async def create_month_sheet(request: Request):
         clear_ranges.append("I65:I75")
 
         new_ws.batch_clear(clear_ranges)
+
+        # Переносим вклады и счета из самого свежего листа (если в шаблоне их ещё не было)
+        try:
+            new_vals = new_ws.get_all_values()
+            new_items, new_hr, _ = parse_savings_from_vals(new_vals)
+            if not new_items:
+                latest_items = []
+                for ws in reversed(all_worksheets):
+                    if ws.title == new_ws.title or "." not in ws.title:
+                        continue
+                    ws_vals = ws.get_all_values()
+                    ws_items, _, _ = parse_savings_from_vals(ws_vals)
+                    if ws_items:
+                        latest_items = ws_items
+                        break
+                if new_hr == -1:
+                    ensure_savings_headers(new_ws)
+                if latest_items:
+                    copy_cells = []
+                    for idx, acc in enumerate(latest_items):
+                        r_1 = SAVINGS_DEFAULT_ROW + 1 + idx
+                        bal = acc["balance"]
+                        rate = acc["rate"]
+                        owner_lbl = "Максим" if acc["owner"] == "maxim" else ("Яся" if acc["owner"] == "yasya" else "Общий")
+                        cap_lbl = "да" if acc["capitalization"] else "нет"
+                        m_inc = round(float(bal) * (float(rate) / 100.0) / 12.0, 2)
+                        for c_off, val in enumerate([acc["name"], bal, rate, acc["term_months"], owner_lbl, cap_lbl, m_inc]):
+                            copy_cells.append(gspread.Cell(row=r_1, col=SAVINGS_DEFAULT_COL + c_off, value=val))
+                    if copy_cells:
+                        new_ws.update_cells(copy_cells, value_input_option='USER_ENTERED')
+        except Exception:
+            pass
 
         return JSONResponse({
             "status": "ok",
