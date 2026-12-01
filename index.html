@@ -235,22 +235,23 @@
             color: var(--text-blue);
         }
 
-        /* ТУМБЛЕР МАКСИМ / ЯСЯ (LIQUID GLASS / GLISSE STYLE) */
+        /* ТУМБЛЕР МАКСИМ / ЯСЯ (STITCH LIQUID GLASS CAPSULE) */
         .user-toggle-container {
             display: flex;
             justify-content: center;
             width: 100%;
-            margin-bottom: 12px;
+            margin: 0;
         }
 
         .user-toggle-track {
             position: relative;
-            display: flex;
-            background: rgba(235, 237, 243, 0.72);
-            backdrop-filter: blur(24px) saturate(190%);
-            -webkit-backdrop-filter: blur(24px) saturate(190%);
-            padding: 3.5px;
-            border-radius: 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%);
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
+            padding: 4px;
+            border-radius: 9999px;
             width: 100%;
             max-width: 100%;
             box-sizing: border-box;
@@ -259,85 +260,56 @@
             -webkit-user-select: none;
             cursor: pointer;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.75);
-            box-shadow: 
-                inset 0 1.5px 3px rgba(0, 0, 0, 0.05),
-                inset 0 -1px 2px rgba(255, 255, 255, 0.85),
-                0 4px 14px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 12px 28px -12px rgba(0, 44, 114, 0.16);
         }
 
         /* ПЛАВАЮЩИЙ ЖИДКИЙ СТЕКЛЯННЫЙ ОСТРОВОК (LIQUID GLASS CAPSULE) */
         .user-toggle-thumb {
             position: absolute;
-            top: 3.5px;
-            bottom: 3.5px;
-            left: 3.5px;
-            width: calc((100% - 7px) / 2);
-            border-radius: 12.5px;
-            background: var(--user-thumb-bg);
-            backdrop-filter: blur(12px) saturate(180%);
-            -webkit-backdrop-filter: blur(12px) saturate(180%);
-            box-shadow: 
-                inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.75),
-                inset 0 -1.5px 1.5px 0 rgba(0, 0, 0, 0.22),
-                0 6px 18px var(--user-thumb-shadow),
-                0 2px 5px rgba(0, 0, 0, 0.08);
-            transition: transform 0.36s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.28s ease, box-shadow 0.28s ease;
+            top: 4px;
+            bottom: 4px;
+            left: 4px;
+            width: calc((100% - 8px) / 2);
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #1D5FD6 0%, #0047AF 100%);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                0 6px 16px rgba(0, 71, 175, 0.32);
+            transition: transform 0.34s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.28s ease, box-shadow 0.28s ease;
             transform: translateX(0);
             pointer-events: none;
             z-index: 1;
             overflow: hidden;
         }
 
-        /* Верхний отблеск выпуклой стеклянной линзы (Specular Curvature Sheen) */
-        .user-toggle-thumb::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 52%;
-            border-radius: 12.5px 12.5px 18px 18px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 65%, rgba(255, 255, 255, 0) 100%);
-            pointer-events: none;
-        }
-
-        /* Нижний мягкий фокус преломления света (Caustic Lens Reflection) */
-        .user-toggle-thumb::after {
-            content: '';
-            position: absolute;
-            bottom: 1.5px;
-            left: 10%;
-            right: 10%;
-            height: 3px;
-            border-radius: 50%;
-            background: radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 75%);
-            pointer-events: none;
-            filter: blur(0.5px);
-        }
-
         .user-toggle-track.is-yasya .user-toggle-thumb {
             transform: translateX(100%);
+            background: linear-gradient(180deg, #0D9488 0%, #07736B 100%);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                0 6px 16px rgba(7, 115, 107, 0.32);
         }
 
         .user-toggle-item {
             position: relative;
             z-index: 2;
-            flex: 1 1 50%;
-            width: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
-            padding: 9px 16px;
+            gap: 8px;
+            padding: 8px 12px;
             border: none;
             background: transparent !important;
-            border-radius: 12.5px;
+            border-radius: 9999px;
             font-size: 14px;
+            line-height: 20px;
             font-weight: 600;
-            color: #64748B;
+            color: #424654;
             cursor: pointer;
-            transition: color 0.22s ease, transform 0.12s ease;
+            transition: color 0.2s ease, transform 0.12s ease;
             font-family: inherit;
             touch-action: manipulation;
             -webkit-tap-highlight-color: transparent;
@@ -351,8 +323,7 @@
 
         .user-toggle-item.active {
             color: #FFFFFF !important;
-            font-weight: 700;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 0 12px rgba(255, 255, 255, 0.22);
+            font-weight: 600;
             background: transparent !important;
             box-shadow: none !important;
         }
@@ -362,31 +333,43 @@
         }
 
         .user-toggle-avatar {
-            font-size: 16px;
-            line-height: 1;
-            display: inline-block;
-            transition: transform 0.28s cubic-bezier(0.34, 1.45, 0.64, 1), filter 0.28s ease;
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background: #D5DBE8;
+            color: #424654;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.24s ease, color 0.24s ease, transform 0.25s cubic-bezier(0.34, 1.45, 0.64, 1);
         }
 
         .user-toggle-item.active .user-toggle-avatar {
-            transform: scale(1.15) translateY(-0.5px);
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
+            background: rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+            transform: scale(1.04);
         }
 
-        /* АНАЛИТИКА: ТУМБЛЕР 3 РЕЖИМА */
+        /* АНАЛИТИКА: ТУМБЛЕР 3 РЕЖИМА (STITCH LIQUID GLASS CAPSULE) */
         .stat-toggle-container {
             display: flex;
             justify-content: center;
             width: 100%;
-            margin-bottom: 2px;
+            margin-bottom: 0;
         }
 
         .stat-toggle-track {
             position: relative;
-            display: flex;
-            background: #E8E8ED;
-            padding: 3px;
-            border-radius: 14px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%);
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
+            padding: 4px;
+            border-radius: 9999px;
             width: 100%;
             max-width: 100%;
             box-sizing: border-box;
@@ -395,19 +378,24 @@
             -webkit-user-select: none;
             cursor: pointer;
             overflow: hidden;
-            border: 1px solid rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 12px 28px -12px rgba(0, 44, 114, 0.16);
         }
 
         /* ПЛАВАЮЩИЙ ОСТРОВОК АНАЛИТИКИ (3 ПОЗИЦИИ) */
         .stat-toggle-thumb {
             position: absolute;
-            top: 3px;
-            bottom: 3px;
-            left: 3px;
-            width: calc((100% - 6px) / 3);
-            border-radius: 11px;
-            background: #2C2C2E;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            top: 4px;
+            bottom: 4px;
+            left: 4px;
+            width: calc((100% - 8px) / 3);
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #1D5FD6 0%, #0047AF 100%);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                0 6px 16px rgba(0, 71, 175, 0.3);
             transition: transform 0.34s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.28s ease, box-shadow 0.28s ease;
             transform: translateX(0);
             pointer-events: none;
@@ -416,30 +404,32 @@
 
         .stat-toggle-track.is-maxim .stat-toggle-thumb {
             transform: translateX(100%);
-            background: #1565C0;
-            box-shadow: 0 4px 12px rgba(21, 101, 192, 0.28);
+            background: linear-gradient(180deg, #1D5FD6 0%, #0047AF 100%);
         }
 
         .stat-toggle-track.is-yasya .stat-toggle-thumb {
             transform: translateX(200%);
-            background: #D81B60;
-            box-shadow: 0 4px 12px rgba(216, 27, 96, 0.28);
+            background: linear-gradient(180deg, #0D9488 0%, #07736B 100%);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                0 6px 16px rgba(7, 115, 107, 0.3);
         }
 
         .stat-toggle-item {
             position: relative;
             z-index: 2;
-            flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 9px 6px;
+            gap: 5px;
+            padding: 8px 6px;
             border: none;
             background: transparent !important;
-            border-radius: 11px;
-            font-size: 13px;
+            border-radius: 9999px;
+            font-size: 12.5px;
+            line-height: 16px;
             font-weight: 600;
-            color: #71717A;
+            color: #424654;
             cursor: pointer;
             transition: color 0.2s ease, transform 0.12s ease;
             font-family: inherit;
@@ -456,7 +446,7 @@
 
         .stat-toggle-item.active {
             color: #FFFFFF !important;
-            font-weight: 700;
+            font-weight: 600;
             background: transparent !important;
             box-shadow: none !important;
         }
@@ -746,22 +736,27 @@
         }
 
         .month-btn {
-            background-color: var(--card-bg);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-            padding: 15px 4px;
-            border-radius: 14px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            color: #191B23;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            padding: 15px 6px;
+            border-radius: 16px;
             font-weight: 600;
             font-size: 14px;
-            box-shadow: var(--shadow);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 10px 24px -12px rgba(0, 44, 114, 0.15);
             cursor: pointer;
-            transition: transform 0.1s, background-color 0.15s;
+            transition: transform 0.12s ease, background 0.15s ease;
             text-transform: capitalize;
+            font-family: inherit;
         }
 
         .month-btn:active {
             transform: scale(0.95);
-            background-color: #F0F0F2;
+            background: rgba(255, 255, 255, 0.9);
         }
 
         /* ЧИПСЫ В ШАПКЕ */
@@ -899,10 +894,10 @@
         /* ИНДИКАТОР АВТОСОХРАНЕНИЯ */
         .save-status-indicator {
             position: absolute;
-            top: -4px;
-            right: 2px;
-            width: 22px;
-            height: 22px;
+            top: 9px;
+            right: 10px;
+            width: 20px;
+            height: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -2416,6 +2411,449 @@
                 transform: translate(-15%, -34px) scale(1.15);
             }
         }
+        /* ================= СТРАНИЦА РАСХОДОВ И АНАЛИТИКИ (STITCH LIQUID GLASS) ================= */
+        .exp-day-total-pill {
+            padding: 5px 12px;
+            border-radius: 9999px;
+            background: #FFE8E6;
+            color: #BF0715;
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .exp-date-card {
+            position: relative;
+            border-radius: 24px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .exp-date-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .exp-step-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #191B23;
+            cursor: pointer;
+            padding: 0;
+            transition: color 0.12s ease, transform 0.12s ease, opacity 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .exp-step-btn:not(:disabled):active {
+            transform: scale(0.92);
+            color: #0047AF;
+        }
+
+        .exp-step-btn:disabled {
+            color: #737785;
+            opacity: 0.42;
+            pointer-events: none;
+        }
+
+        .exp-date-center {
+            text-align: center;
+            cursor: pointer;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .exp-date-title {
+            margin: 0;
+            font-size: 16px;
+            line-height: 22px;
+            font-weight: 600;
+            color: #191B23;
+            text-transform: capitalize;
+        }
+
+        .exp-date-subtitle {
+            margin: 0;
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 500;
+            color: #424654;
+        }
+
+        .exp-filter-pills {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .exp-filter-pill {
+            padding: 6px 8px;
+            border-radius: 9999px;
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 600;
+            font-family: inherit;
+            color: #424654;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+        }
+
+        .exp-filter-pill.is-active {
+            background: #0047AF;
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 4px 12px rgba(0, 71, 175, 0.25);
+        }
+
+        .exp-filter-pill:active {
+            transform: scale(0.96);
+        }
+
+        /* Карточка категории расходов в стиле Stitch */
+        .category-row.expense-item.exp-glass-row {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 10px 26px -14px rgba(0, 44, 114, 0.16);
+            border-radius: 16px;
+            padding: 8px 12px;
+        }
+
+        .exp-cat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.58);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            color: #424654;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .expense-item.has-spend .exp-cat-icon {
+            background: #EEF0FF;
+            color: #0047AF;
+            border-color: rgba(0, 71, 175, 0.12);
+        }
+
+        .exp-glass-row .category-name {
+            font-size: 15px;
+            line-height: 22px;
+            font-weight: 500;
+            color: #191B23;
+        }
+
+        .exp-glass-row.has-spend .category-name {
+            font-weight: 600;
+        }
+
+        .exp-glass-row .category-input {
+            width: 96px;
+            padding: 7px 22px 7px 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+            font-size: 14px;
+            font-weight: 500;
+            color: #424654;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .exp-glass-row.has-spend .category-input {
+            font-size: 15px;
+            font-weight: 600;
+            color: #191B23;
+        }
+
+        .exp-glass-row .category-input:focus {
+            background: #FFFFFF;
+            border-color: #0047AF;
+            color: #191B23;
+            box-shadow: 0 0 0 2px rgba(0, 71, 175, 0.14);
+        }
+
+        .exp-glass-row .btn-add-sub {
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            background: #EEF0FF;
+            color: #0047AF;
+            border: none;
+            font-size: 20px;
+            padding: 0 0 1px 0;
+            transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .exp-glass-row .btn-add-sub:active {
+            background: #0047AF;
+            color: #FFFFFF;
+            transform: scale(0.92);
+        }
+
+        /* Аналитика (Stitch Liquid Glass) */
+        .stat-month-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 600;
+            color: #424654;
+            cursor: pointer;
+            text-transform: capitalize;
+            transition: color 0.15s ease, transform 0.12s ease;
+        }
+
+        .stat-month-pill:active {
+            transform: scale(0.95);
+            color: #191B23;
+        }
+
+        .stat-overview-card {
+            border-radius: 24px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .stat-headline-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .stat-headline-val {
+            margin: 2px 0 0 0;
+            font-size: 18px;
+            line-height: 24px;
+            letter-spacing: -0.15px;
+            font-weight: 700;
+            color: #191B23;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-ratio-badge {
+            padding: 4px 9px;
+            border-radius: 9999px;
+            font-size: 11.5px;
+            line-height: 16px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .stat-ratio-badge.good {
+            background: #D8F5DF;
+            color: #006D30;
+        }
+
+        .stat-ratio-badge.warn {
+            background: #EEF0FF;
+            color: #0047AF;
+        }
+
+        .stat-ratio-badge.over {
+            background: #FFE8E6;
+            color: #BF0715;
+        }
+
+        .stat-donut-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 0;
+        }
+
+        .stat-donut-svg {
+            width: 176px;
+            height: 176px;
+            transform: rotate(-90deg);
+            display: block;
+        }
+
+        .stat-card-footer {
+            padding-top: 10px;
+            border-top: 1px solid #DCE0EC;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .stat-footer-inc {
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 600;
+            color: #006D30;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-footer-bal {
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 600;
+            color: #0047AF;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-section-title {
+            margin: 0;
+            padding: 0 4px;
+            font-size: 16px;
+            line-height: 22px;
+            font-weight: 600;
+            color: #191B23;
+        }
+
+        .stat-top-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .stat-top-card {
+            border-radius: 20px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .stat-top-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-top-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            background: #EEF0FF;
+            color: #0047AF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+        }
+
+        .stat-top-name {
+            display: block;
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 500;
+            color: #424654;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stat-top-val {
+            display: block;
+            font-size: 12.5px;
+            line-height: 17px;
+            font-weight: 600;
+            color: #191B23;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-rest-list {
+            border-radius: 24px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stat-rest-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .stat-rest-row + .stat-rest-row {
+            padding-top: 10px;
+            border-top: 1px solid #DCE0EC;
+        }
+
+        .stat-rest-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .stat-rest-icon {
+            color: #424654;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-rest-name {
+            font-size: 14px;
+            line-height: 20px;
+            font-weight: 500;
+            color: #191B23;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stat-rest-val {
+            font-size: 13px;
+            line-height: 18px;
+            font-weight: 600;
+            color: #191B23;
+            font-variant-numeric: tabular-nums;
+            flex-shrink: 0;
+        }
+
+        .stat-mini-split {
+            display: block;
+            font-size: 11px;
+            line-height: 14px;
+            color: #737785;
+            font-weight: 500;
+        }
     </style>
 </head>
 
@@ -2590,49 +3028,97 @@
 
         <!-- РАСХОДЫ -->
         <div id="page-expense-months" class="page">
-            <h2>Расходы: 2026</h2>
+            <header class="liquid-glass menu-glass-header">
+                <div class="menu-header-brand">
+                    <button type="button" onclick="showPage('page-expense-daily')" aria-label="Назад" class="liquid-glass-subtle exp-step-btn" style="width:32px; height:32px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                    </button>
+                    <h1 class="menu-brand-title">Расходы: 2026</h1>
+                </div>
+                <div class="menu-header-actions">
+                    <span class="liquid-glass-subtle menu-month-pill">Выбор месяца</span>
+                </div>
+            </header>
             <div class="grid" id="expense-grid"></div>
         </div>
 
         <div id="page-expense-daily" class="page">
-            <div class="header-controls">
-                <button id="btnPrev" onclick="changeDay(-1)">‹</button>
-                <div class="header-title-box" onclick="showPage('page-expense-months')">
-                    <span class="header-title" id="dateDisplay">Загрузка...</span>
-                    <span class="header-subtitle" id="weekdayDisplay"></span>
+            <!-- Floating Glass Header -->
+            <header class="liquid-glass menu-glass-header">
+                <div class="menu-header-brand">
+                    <div class="menu-brand-badge" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                        </svg>
+                    </div>
+                    <h1 class="menu-brand-title">Расходы</h1>
                 </div>
-                <button id="btnNext" onclick="changeDay(1)">›</button>
-                <div id="saveStatusIndicator" class="save-status-indicator" title="Статус сохранения"></div>
-            </div>
+                <div class="menu-header-actions">
+                    <span id="day-total-pill" class="exp-day-total-pill">0 ₽</span>
+                    <button type="button" onclick="logoutAuth()" aria-label="Выйти или сменить пароль" title="Выйти / Сменить пароль" class="liquid-glass-subtle menu-lock-btn">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
 
-            <!-- БЫСТРЫЕ КНОПКИ ДАТЫ И ПЛАТЕЖЕЙ -->
-            <div class="header-chips">
-                <button id="btnToday" class="today-chip" onclick="goToToday()">📅 Сегодня</button>
-                <button class="month-chip" onclick="showPage('page-expense-months')">📅 Месяцы</button>
-                <button class="mandatory-chip" onclick="openMandatoryPayments()">💳 Обязательные</button>
-            </div>
+            <!-- Date Navigator & Filter Pills -->
+            <section class="liquid-glass exp-date-card" aria-label="Дата и фильтры">
+                <div id="saveStatusIndicator" class="save-status-indicator" title="Статус сохранения"></div>
+                <div class="exp-date-row">
+                    <button type="button" id="btnPrev" onclick="changeDay(-1)" aria-label="Предыдущий день" class="liquid-glass-subtle exp-step-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                    </button>
+
+                    <div class="exp-date-center" onclick="showPage('page-expense-months')">
+                        <p id="dateDisplay" class="exp-date-title">Загрузка...</p>
+                        <p id="weekdayDisplay" class="exp-date-subtitle"></p>
+                    </div>
+
+                    <button type="button" id="btnNext" onclick="changeDay(1)" aria-label="Следующий день" class="liquid-glass-subtle exp-step-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                    </button>
+                </div>
+
+                <!-- Period / Type Filter Pills -->
+                <div class="exp-filter-pills" role="tablist" aria-label="Фильтр расходов">
+                    <button type="button" id="btnToday" class="exp-filter-pill is-active" onclick="goToToday()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        <span>Сегодня</span>
+                    </button>
+                    <button type="button" class="liquid-glass-subtle exp-filter-pill" onclick="showPage('page-expense-months')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+                        <span>Месяцы</span>
+                    </button>
+                    <button type="button" class="liquid-glass-subtle exp-filter-pill" onclick="openMandatoryPayments()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+                        <span>Обязат.</span>
+                    </button>
+                </div>
+            </section>
 
             <!-- ТУМБЛЕР МАКСИМ / ЯСЯ НА СТРАНИЦЕ ДНЯ -->
-            <div class="user-toggle-container" style="margin-top: 4px; margin-bottom: 6px;">
+            <div class="user-toggle-container">
                 <div class="user-toggle-track">
                     <div class="user-toggle-thumb"></div>
                     <button type="button" id="dailyToggleMaxim" class="user-toggle-item active" onclick="switchUser('maxim')">
-                        <span class="user-toggle-avatar">👨🏻‍💻</span>
+                        <span class="user-toggle-avatar">М</span>
                         <span>Максим</span>
                     </button>
                     <button type="button" id="dailyToggleYasya" class="user-toggle-item" onclick="switchUser('yasya')">
-                        <span class="user-toggle-avatar">👩🏼‍🦰</span>
+                        <span class="user-toggle-avatar">Я</span>
                         <span>Яся</span>
                     </button>
                 </div>
             </div>
 
-            <div id="formContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
-            <div class="daily-total-card">
-                <span class="daily-total-label" id="dailyTotalLabel">Итого за день (Максим)</span>
-                <span class="daily-total-val"><span id="dailyTotal">0</span> ₽</span>
+            <div id="formContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div class="daily-total-card liquid-glass" style="border-radius:18px;">
+                <span class="daily-total-label" id="dailyTotalLabel" style="color:#424654;">Итого за день (Максим)</span>
+                <span class="daily-total-val" style="color:#BF0715;"><span id="dailyTotal">0</span> ₽</span>
             </div>
-            <button class="save-btn" onclick="saveData()">💾 Сохранить день</button>
+            <button class="save-btn liquid-cta" style="border-radius:9999px; box-shadow: 0 10px 24px -8px rgba(0, 71, 175, 0.45);" onclick="saveData()">💾 Сохранить день</button>
         </div>
 
         <!-- ОБЯЗАТЕЛЬНЫЕ ПЛАТЕЖИ -->
@@ -2659,60 +3145,102 @@
             <button class="save-btn" onclick="saveMandatoryPayments()">💾 Сохранить платежи</button>
         </div>
 
-        <!-- СТАТИСТИКА -->
+        <!-- СТАТИСТИКА / АНАЛИТИКА -->
         <div id="page-statistics-months" class="page">
-            <h2>Статистика: 2026</h2>
+            <header class="liquid-glass menu-glass-header">
+                <div class="menu-header-brand">
+                    <button type="button" onclick="showPage('page-statistics-view')" aria-label="Назад" class="liquid-glass-subtle exp-step-btn" style="width:32px; height:32px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                    </button>
+                    <h1 class="menu-brand-title">Аналитика: 2026</h1>
+                </div>
+                <div class="menu-header-actions">
+                    <span class="liquid-glass-subtle menu-month-pill">Выбор месяца</span>
+                </div>
+            </header>
             <div class="grid" id="statistics-grid"></div>
         </div>
 
         <div id="page-statistics-view" class="page">
-            <div class="header-controls" style="justify-content:center;">
-                <div class="header-title-box" onclick="showPage('page-statistics-months')">
-                    <span class="header-title" id="statTitle">Статистика</span>
-                    <span class="header-subtitle">Нажмите для выбора месяца ▾</span>
+            <!-- Floating Glass Header -->
+            <header class="liquid-glass menu-glass-header">
+                <div class="menu-header-brand">
+                    <div class="menu-brand-badge" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                        </svg>
+                    </div>
+                    <h1 class="menu-brand-title">Аналитика</h1>
                 </div>
-            </div>
+                <div class="menu-header-actions">
+                    <button type="button" onclick="showPage('page-statistics-months')" class="liquid-glass-subtle stat-month-pill">
+                        <span id="statTitle">Ноябрь 2026</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                    </button>
+                    <button type="button" onclick="logoutAuth()" aria-label="Выйти или сменить пароль" title="Выйти / Сменить пароль" class="liquid-glass-subtle menu-lock-btn">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
 
-            <!-- ТУМБЛЕР АНАЛИТИКИ: 👥 Вместе | 👨🏻‍💻 Максим | 👩🏼‍🦰 Яся -->
+            <!-- 3-Way Scope Switcher -->
             <div class="stat-toggle-container">
-                <div class="stat-toggle-track">
+                <div class="stat-toggle-track" role="tablist" aria-label="Участники отчёта">
                     <div class="stat-toggle-thumb"></div>
                     <button type="button" id="statToggleAll" class="stat-toggle-item active" onclick="switchStatUser('all')">
-                        <span>👥 Вместе</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                        <span>Вместе</span>
                     </button>
                     <button type="button" id="statToggleMaxim" class="stat-toggle-item" onclick="switchStatUser('maxim')">
-                        <span>👨🏻‍💻 Максим</span>
+                        <span>Максим</span>
                     </button>
                     <button type="button" id="statToggleYasya" class="stat-toggle-item" onclick="switchStatUser('yasya')">
-                        <span>👩🏼‍🦰 Яся</span>
+                        <span>Яся</span>
                     </button>
                 </div>
             </div>
 
             <div id="statLoading" style="text-align:center; padding:20px; color:var(--text-muted);">Анализируем данные...</div>
 
-            <div id="statContent" style="display:none; flex-direction:column; gap:16px;">
-                <div class="summary-card" style="margin:0;">
-                    <div class="summary-grid">
-                        <div class="summary-item income">
-                            <div class="summary-label" id="statIncLabel">Доходы (Всего)</div>
-                            <div class="summary-val" id="statTotalInc">0 ₽</div>
+            <div id="statContent" style="display:none; flex-direction:column; gap:14px;">
+                <!-- Donut Chart & Monthly Summary Card -->
+                <article class="liquid-glass stat-overview-card">
+                    <div class="stat-headline-row">
+                        <div>
+                            <span class="menu-label-md" style="font-weight:500;">Структура расходов</span>
+                            <p id="statHeadline" class="stat-headline-val">0 ₽</p>
                         </div>
-                        <div class="summary-item expense">
-                            <div class="summary-label" id="statExpLabel">Расходы (Всего)</div>
-                            <div class="summary-val" id="statTotalExp">0 ₽</div>
-                        </div>
-                        <div class="summary-item balance">
-                            <div class="summary-label" id="statBalLabel">Остаток</div>
-                            <div class="summary-val" id="statDelta">0 ₽</div>
-                        </div>
+                        <span id="statRatioBadge" class="stat-ratio-badge good" style="display:none;"></span>
                     </div>
+
+                    <div class="stat-donut-wrap">
+                        <svg id="donut-svg" viewBox="0 0 200 200" class="stat-donut-svg" role="img" aria-label="Круговая диаграмма расходов по категориям">
+                            <circle cx="100" cy="100" r="70" fill="none" stroke="#E8ECF4" stroke-width="24"></circle>
+                        </svg>
+                    </div>
+
+                    <div class="stat-card-footer">
+                        <span id="statTotalInc" class="stat-footer-inc">Доходы: 0 ₽</span>
+                        <span id="statDelta" class="stat-footer-bal">Остаток: 0 ₽</span>
+                    </div>
+                </article>
+
+                <!-- Top-3 Categories Grid -->
+                <section id="statTopSection" style="display:flex; flex-direction:column; gap:8px;">
+                    <h2 class="stat-section-title" style="text-align:left;">Главные статьи расходов</h2>
+                    <div id="statTopGrid" class="stat-top-grid"></div>
+                </section>
+
+                <!-- Remaining Categories Compact List -->
+                <section id="statCategories" class="liquid-glass stat-rest-list"></section>
+
+                <!-- Empty State -->
+                <div id="statEmptyState" class="liquid-glass" style="display:none; border-radius:24px; text-align:center; color:#424654; padding:26px 18px;">
+                    <div style="font-size:30px; margin-bottom:6px;">📊</div>
+                    <div style="font-size:14px; font-weight:600;">Нет расходов в этом месяце</div>
                 </div>
-                <div
-                    style="position: relative; width: 100%; max-width: 260px; margin: 0 auto; background: var(--card-bg); padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow); border: 1px solid var(--border-color);">
-                    <canvas id="expenseChart"></canvas>
-                </div>
-                <div id="statCategories" style="display:flex; flex-direction:column; gap:10px;"></div>
             </div>
         </div>
     </div>
@@ -3386,9 +3914,6 @@
             const input = document.getElementById('quickAmountInput');
             if (input) sanitizeDecimalInput(input);
             updateQuickSubmitButtonText();
-            if (catKey === 'зоотовары' && window.LiraPet) {
-                window.LiraPet.react('zoo');
-            }
         }
 
         function updateQuickSubmitButtonText() {
@@ -3569,10 +4094,17 @@
         }
 
         // ================= СТАТИСТИКА =================
-        let chartInstance = null;
         let currentStatFilter = 'all'; // 'all' | 'maxim' | 'yasya'
+        let currentStatMonthStr = '';
         let statExpJson = null;
         let statIncJson = null;
+
+        const monthsPrepRu = {
+            "январь": "январе", "февраль": "феврале", "март": "марте",
+            "апрель": "апреле", "май": "мае", "июнь": "июне",
+            "июль": "июле", "август": "августе", "сентябрь": "сентябре",
+            "октябрь": "октябре", "ноябрь": "ноябре", "декабрь": "декабре"
+        };
 
         function switchStatUser(filter) {
             haptic('selection');
@@ -3582,9 +4114,13 @@
 
         async function openStatistics(monthStr) {
             haptic('medium');
-            document.getElementById('statTitle').innerText = 'Аналитика: ' + monthStr;
+            currentStatMonthStr = monthStr;
+            const mParts = monthStr.split(' ');
+            const mCap = mParts[0].charAt(0).toUpperCase() + mParts[0].slice(1);
+            document.getElementById('statTitle').innerText = mParts[1] ? `${mCap} ${mParts[1]}` : mCap;
             showPage('page-statistics-view');
             document.getElementById('statLoading').style.display = 'block';
+            document.getElementById('statLoading').innerText = 'Анализируем данные...';
             document.getElementById('statContent').style.display = 'none';
 
             try {
@@ -3642,17 +4178,16 @@
                 document.getElementById('statToggleYasya')?.classList.add('active');
             }
 
-            // 2. Доли расходов за месяц (Полоса долей)
+            // 2. Подсчёт доходов, расходов и остатка по выбранному фильтру
             const ms = statExpJson.month_summary || {};
             const maxTot = parseFloat(ms.maxim_total) || 0;
             const yasTot = parseFloat(ms.yasya_total) || 0;
             const allTot = parseFloat(ms.all_total) || (maxTot + yasTot);
 
-            // 2. Подсчет доходов, расходов и остатка по выбранному фильтру
             let activeExp = 0;
             let activeInc = 0;
 
-            if (statIncJson && statIncJson.data) {
+            if (statIncJson && Array.isArray(statIncJson.data)) {
                 statIncJson.data.forEach(item => {
                     const amt = parseFloat(item.amount) || 0;
                     if (currentStatFilter === 'all') {
@@ -3673,29 +4208,34 @@
                 activeExp = yasTot;
             }
 
-            const incLabel = document.getElementById('statIncLabel');
-            const expLabel = document.getElementById('statExpLabel');
-            if (incLabel && expLabel) {
-                if (currentStatFilter === 'all') {
-                    incLabel.innerText = 'Доходы (Всего)';
-                    expLabel.innerText = 'Расходы (Всего)';
-                } else if (currentStatFilter === 'maxim') {
-                    incLabel.innerText = 'Доходы (Максим)';
-                    expLabel.innerText = 'Расходы (Максим)';
+            const monthRaw = (currentStatMonthStr || '').split(' ')[0].toLowerCase();
+            const monthPrep = monthsPrepRu[monthRaw] || monthRaw;
+            const headlineEl = document.getElementById('statHeadline');
+            if (headlineEl) {
+                const formattedExp = Math.round(activeExp).toLocaleString('ru-RU') + ' ₽';
+                headlineEl.innerText = monthPrep ? `${formattedExp} в ${monthPrep}` : formattedExp;
+            }
+
+            const ratioBadge = document.getElementById('statRatioBadge');
+            if (ratioBadge) {
+                if (activeInc > 0) {
+                    const pct = Math.round((activeExp / activeInc) * 100);
+                    ratioBadge.style.display = 'inline-block';
+                    ratioBadge.innerText = `${pct}% дохода`;
+                    ratioBadge.className = 'stat-ratio-badge ' + (pct <= 80 ? 'good' : (pct <= 100 ? 'warn' : 'over'));
                 } else {
-                    incLabel.innerText = 'Доходы (Яся)';
-                    expLabel.innerText = 'Расходы (Яся)';
+                    ratioBadge.style.display = 'none';
                 }
             }
 
-            document.getElementById('statTotalInc').innerText = activeInc.toLocaleString('ru-RU') + ' ₽';
-            document.getElementById('statTotalExp').innerText = activeExp.toLocaleString('ru-RU') + ' ₽';
+            const formatShort = (v) => Math.round(v).toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('statTotalInc').innerText = 'Доходы: ' + formatShort(activeInc);
             const delta = activeInc - activeExp;
             const deltaEl = document.getElementById('statDelta');
-            deltaEl.innerText = delta.toLocaleString('ru-RU') + ' ₽';
-            deltaEl.style.color = delta >= 0 ? 'var(--text-blue)' : 'var(--text-red)';
+            deltaEl.innerText = 'Остаток: ' + formatShort(delta);
+            deltaEl.style.color = delta >= 0 ? '#0047AF' : '#BF0715';
 
-            // 4. Подсчет сумм по категориям (Максим, Яся, Всего)
+            // 3. Подсчет сумм по категориям (Максим, Яся, Всего)
             let catTotalsMaxim = {};
             let catTotalsYasya = {};
             let catTotalsCombined = {};
@@ -3724,98 +4264,116 @@
                 catTotalsCombined[k] = catTotalsMaxim[k] + catTotalsYasya[k];
             }
 
-            let activeCatTotals = {};
-            if (currentStatFilter === 'all') {
-                activeCatTotals = catTotalsCombined;
-            } else if (currentStatFilter === 'maxim') {
-                activeCatTotals = catTotalsMaxim;
-            } else {
-                activeCatTotals = catTotalsYasya;
-            }
+            let activeCatTotals = (currentStatFilter === 'all') ? catTotalsCombined : (currentStatFilter === 'maxim' ? catTotalsMaxim : catTotalsYasya);
 
-            // 5. Построение диаграммы
-            let sortedCats = Object.keys(activeCatTotals).sort((a, b) => activeCatTotals[b] - activeCatTotals[a]);
-            let chartLabels = [], chartData = [];
-
-            // Одинаковые яркие цвета категорий для всех 3 режимов (Вместе, Максим, Яся)
-            const chartColors = [
-                '#4CAF50', '#FF9800', '#2196F3', '#9C27B0', '#009688', 
-                '#E91E63', '#795548', '#673AB7', '#F44336', '#EC407A', 
-                '#FFC107', '#03A9F4', '#2E7D32', '#FF5722', '#7E57C2', 
-                '#00BCD4', '#8BC34A'
+            const stitchPalette = [
+                '#006D30', '#D97706', '#1D5FD6', '#7C3AED', '#07736B',
+                '#DC2626', '#515F74', '#EC4899', '#0EA5E9', '#10B981',
+                '#F59E0B', '#6366F1', '#14B8A6', '#E11D48', '#8B5CF6',
+                '#06B6D4', '#65A30D'
             ];
 
-            // 6. Формирование списка категорий со сплит-разбивкой
-            let listHtml = '';
-            sortedCats.forEach((k, i) => {
-                let activeVal = activeCatTotals[k];
-                let valM = catTotalsMaxim[k] || 0;
-                let valY = catTotalsYasya[k] || 0;
-                let catInfo = categories[k] || { name: k, icon: '🏷', bg: '#f0f0f0', color: '#666' };
+            const items = Object.keys(activeCatTotals)
+                .map(k => ({
+                    key: k,
+                    name: categories[k]?.name || k,
+                    val: activeCatTotals[k] || 0,
+                    valM: catTotalsMaxim[k] || 0,
+                    valY: catTotalsYasya[k] || 0
+                }))
+                .filter(item => item.val > 0)
+                .sort((a, b) => b.val - a.val)
+                .map((item, idx) => ({
+                    ...item,
+                    color: stitchPalette[idx % stitchPalette.length]
+                }));
 
-                if (activeVal > 0) {
-                    let color = chartColors[i % chartColors.length];
-                    chartLabels.push(catInfo.name);
-                    chartData.push(activeVal);
-
-                    let splitSubHtml = '';
-                    if (currentStatFilter === 'all') {
-                        let mBadge = valM > 0 ? `<span class="split-pill maxim">👨🏻‍💻 ${valM.toLocaleString('ru-RU')} ₽</span>` : '';
-                        let yBadge = valY > 0 ? `<span class="split-pill yasya">👩🏼‍🦰 ${valY.toLocaleString('ru-RU')} ₽</span>` : '';
-                        if (mBadge && yBadge) {
-                            splitSubHtml = `<div class="category-split-row">${mBadge}${yBadge}</div>`;
-                        } else if (mBadge) {
-                            splitSubHtml = `<div class="category-split-row">${mBadge}</div>`;
-                        } else if (yBadge) {
-                            splitSubHtml = `<div class="category-split-row">${yBadge}</div>`;
-                        }
-                    }
-
-                    let amountColor = 'var(--text-main)';
-
-                    listHtml += `<div class="category-row">
-                        <div class="category-left">
-                            <div class="category-icon-box" style="background:${catInfo.bg}; color:${catInfo.color}; font-size:18px;">${catInfo.icon}</div>
-                            <div class="category-text-wrap">
-                                <span class="category-name">${catInfo.name}</span>
-                                ${splitSubHtml}
-                            </div>
-                        </div>
-                        <strong style="font-size:15px; font-weight:700; color:${amountColor};">${activeVal.toLocaleString('ru-RU')} ₽</strong>
-                    </div>`;
-                }
-            });
-
-            if (chartData.length === 0) {
-                listHtml = `<div style="text-align:center; color:var(--text-muted); padding:30px 20px;">
-                    <div style="font-size:32px; margin-bottom:8px;">📊</div>
-                    <div>Нет расходов в этом месяце</div>
-                </div>`;
+            // 4. SVG Donut Chart
+            const donutSvg = document.getElementById('donut-svg');
+            if (donutSvg) {
+                const radius = 70;
+                const circumference = 2 * Math.PI * radius;
+                const sumItems = items.reduce((s, it) => s + it.val, 0);
+                let offset = 0;
+                const bgCircle = '<circle cx="100" cy="100" r="70" fill="none" stroke="#E8ECF4" stroke-width="24"></circle>';
+                const arcs = items.map(item => {
+                    const pct = sumItems > 0 ? item.val / sumItems : 0;
+                    const gap = items.length > 1 ? 3 : 0;
+                    const dash = Math.max(0, pct * circumference - gap);
+                    const arc = `<circle cx="100" cy="100" r="${radius}" fill="none" stroke="${item.color}" stroke-width="24" stroke-dasharray="${dash} ${circumference}" stroke-dashoffset="${-offset}" stroke-linecap="butt"></circle>`;
+                    offset += pct * circumference;
+                    return arc;
+                }).join('');
+                donutSvg.innerHTML = bgCircle + arcs;
             }
-            document.getElementById('statCategories').innerHTML = listHtml;
 
-            if (chartInstance) chartInstance.destroy();
-            if (chartData.length > 0) {
-                document.getElementById('expenseChart').style.display = 'block';
-                chartInstance = new Chart(document.getElementById('expenseChart').getContext('2d'), {
-                    type: 'doughnut',
-                    data: { 
-                        labels: chartLabels, 
-                        datasets: [{ 
-                            data: chartData, 
-                            backgroundColor: chartColors, 
-                            borderWidth: 2,
-                            borderColor: '#ffffff'
-                        }] 
-                    },
-                    options: { 
-                        responsive: true, 
-                        plugins: { legend: { display: false } }, 
-                        cutout: '72%' 
-                    }
-                });
+            // 5. Топ-3 категории + компактный список остальных
+            const topSection = document.getElementById('statTopSection');
+            const topGrid = document.getElementById('statTopGrid');
+            const restList = document.getElementById('statCategories');
+            const emptyState = document.getElementById('statEmptyState');
+
+            if (items.length === 0) {
+                if (topSection) topSection.style.display = 'none';
+                if (restList) restList.style.display = 'none';
+                if (emptyState) emptyState.style.display = 'block';
             } else {
-                document.getElementById('expenseChart').style.display = 'none';
+                if (emptyState) emptyState.style.display = 'none';
+                const top3 = items.slice(0, 3);
+                const rest = items.slice(3);
+
+                if (topSection && topGrid) {
+                    topSection.style.display = 'flex';
+                    topGrid.innerHTML = top3.map(item => {
+                        const svgPath = categorySvgPaths[item.key] || categorySvgPaths["продукты"];
+                        return `
+                        <div class="liquid-glass stat-top-card">
+                            <div class="stat-top-card-head">
+                                <div class="stat-top-icon" aria-hidden="true">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="${svgPath}"/></svg>
+                                </div>
+                                <span class="stat-dot" style="background-color: ${item.color};"></span>
+                            </div>
+                            <div>
+                                <span class="stat-top-name">${item.name}</span>
+                                <span class="stat-top-val">${formatShort(item.val)}</span>
+                            </div>
+                        </div>`;
+                    }).join('');
+                }
+
+                if (restList) {
+                    if (rest.length > 0) {
+                        restList.style.display = 'flex';
+                        restList.innerHTML = rest.map(item => {
+                            const svgPath = categorySvgPaths[item.key] || categorySvgPaths["продукты"];
+                            let splitNote = '';
+                            if (currentStatFilter === 'all' && (item.valM > 0 || item.valY > 0)) {
+                                const parts = [];
+                                if (item.valM > 0) parts.push(`М: ${Math.round(item.valM).toLocaleString('ru-RU')} ₽`);
+                                if (item.valY > 0) parts.push(`Я: ${Math.round(item.valY).toLocaleString('ru-RU')} ₽`);
+                                splitNote = `<span class="stat-mini-split">${parts.join(' · ')}</span>`;
+                            }
+                            return `
+                            <div class="stat-rest-row">
+                                <div class="stat-rest-left">
+                                    <span class="stat-dot" style="background-color: ${item.color};"></span>
+                                    <span class="stat-rest-icon" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="${svgPath}"/></svg>
+                                    </span>
+                                    <div style="min-width:0;">
+                                        <span class="stat-rest-name" style="display:block;">${item.name}</span>
+                                        ${splitNote}
+                                    </div>
+                                </div>
+                                <span class="stat-rest-val">${formatShort(item.val)}</span>
+                            </div>`;
+                        }).join('');
+                    } else {
+                        restList.style.display = 'none';
+                        restList.innerHTML = '';
+                    }
+                }
             }
 
             document.getElementById('statLoading').style.display = 'none';
@@ -4210,6 +4768,8 @@
             document.getElementById('dateDisplay').innerText = 'Загрузка...';
             document.getElementById('weekdayDisplay').innerText = '';
             document.getElementById('dailyTotal').innerText = '0';
+            const dayPill = document.getElementById('day-total-pill');
+            if (dayPill) dayPill.innerText = '0 ₽';
             document.getElementById('btnPrev').disabled = true;
             document.getElementById('btnNext').disabled = true;
 
@@ -4260,8 +4820,13 @@
             const btnToday = document.getElementById('btnToday');
             if (btnToday) {
                 const now = new Date();
-                btnToday.disabled = (year === now.getFullYear() && monthIndex === now.getMonth() && selectedDay === now.getDate());
+                const isToday = (year === now.getFullYear() && monthIndex === now.getMonth() && selectedDay === now.getDate());
+                btnToday.classList.toggle('is-active', isToday);
+                btnToday.classList.toggle('liquid-glass-subtle', !isToday);
+                btnToday.disabled = isToday;
             }
+            const dayPill = document.getElementById('day-total-pill');
+            if (dayPill) dayPill.innerText = '0 ₽';
 
             setDailyControlsVisibility(false);
 
@@ -4532,10 +5097,13 @@
             container.innerHTML = '';
             for (let key in categories) {
                 const cat = categories[key];
-                container.innerHTML += `<div class="category-row expense-item" id="catRow_${key}">
+                const svgPath = categorySvgPaths[key] || categorySvgPaths["продукты"];
+                container.innerHTML += `<div class="category-row expense-item exp-glass-row" id="catRow_${key}">
                     <div class="category-main-line">
                         <div class="category-left">
-                            <div class="category-icon-box" style="background: ${cat.bg}; color: ${cat.color};">${cat.icon}</div>
+                            <div class="exp-cat-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="${svgPath}"/></svg>
+                            </div>
                             <span class="category-name">${cat.name}</span>
                         </div>
                         <div class="category-right-controls">
@@ -4555,12 +5123,15 @@
             let total = 0;
             const dayData = currentMonthData[selectedDay] || {};
             for (let key in categories) {
-                if (dayData[key]) {
-                    const num = parseFloat(String(dayData[key]).replace(',', '.')) || 0;
-                    total += num;
-                }
+                const num = dayData[key] ? (parseFloat(String(dayData[key]).replace(',', '.')) || 0) : 0;
+                total += num;
+                const rowEl = document.getElementById(`catRow_${key}`);
+                if (rowEl) rowEl.classList.toggle('has-spend', num > 0);
             }
-            document.getElementById('dailyTotal').innerText = formatMoney(total);
+            const formatted = formatMoney(total);
+            document.getElementById('dailyTotal').innerText = formatted;
+            const dayPill = document.getElementById('day-total-pill');
+            if (dayPill) dayPill.innerText = formatted + ' ₽';
         }
 
         function changeDay(delta) {
@@ -4591,15 +5162,9 @@
 
             const todayBtn = document.getElementById('btnToday');
             if (todayBtn) {
-                if (isToday) {
-                    todayBtn.style.opacity = '0.5';
-                    todayBtn.disabled = true;
-                    todayBtn.innerText = '✓ Сегодня';
-                } else {
-                    todayBtn.style.opacity = '1';
-                    todayBtn.disabled = false;
-                    todayBtn.innerText = '📅 Сегодня';
-                }
+                todayBtn.classList.toggle('is-active', isToday);
+                todayBtn.classList.toggle('liquid-glass-subtle', !isToday);
+                todayBtn.disabled = isToday;
             }
 
             let dayData = currentMonthData[selectedDay] || {};
@@ -4950,7 +5515,7 @@
                 const dockY = getDockBounds().restY;
                 if (y >= dockY - 26) return null;
 
-                const selectors = '.menu-overview-card, .menu-quick-card, .summary-card, .daily-total-card, .header-controls';
+                const selectors = '.menu-overview-card, .menu-quick-card, .exp-date-card, .exp-glass-row, .stat-overview-card, .stat-rest-list, .summary-card, .daily-total-card, .header-controls';
                 const cards = document.querySelectorAll(selectors);
                 let best = null;
                 let bestDist = 34;
